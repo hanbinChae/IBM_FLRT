@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from html import escape
 
 EOS_SOON_DAYS = 180
-NAMES = {"apar": "APAR(보안/HIPER)", "aix": "AIX 지원일정", "fw": "FW 지원일정"}
+NAMES = {"apar": "APAR(보안/HIPER)", "aix": "AIX 버전별 정보", "fw": "FW 버전별 정보"}
 
 CSS = """
 *{box-sizing:border-box}
@@ -143,6 +143,100 @@ initAll();
 filt();
 """
 
+# AIX 버전(TL-SP)별 efix 조회. 데이터는 __DATA__ 자리에 JSON 으로 삽입됩니다(브라우저에서 필터링/정렬).
+# 버전 입력창은 datalist 자동완성을 쓰고, 결과 표는 검색/필터/열 정렬을 지원합니다.
+LEVEL_JS = """
+(function(){
+const D=__DATA__;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=u=>typeof u==='string'&&/^(https?|ftp):\\/\\//.test(u);
+const $=id=>document.getElementById(id);
+const inp=$('lv-in');
+if(!inp)return;
+const SP=/^\\d{4}-\\d{2}-\\d{2}$/;
+const lv=Array.from(new Set(D.flatMap(r=>r.v.filter(v=>SP.test(v))))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+const lvSet=new Set(lv);
+$('lv-list').innerHTML=lv.map(l=>'<option value="'+l+'">').join('');
+// 매칭 규칙
+// 1) versions 에 해당 SP(7300-02-04) 또는 빌드 표기(7300-02-04-2520)가 있으면 해당합니다.
+// 2) TL 표기(7300-02)는 그 TL 의 SP 가 하나도 명시되지 않은 경우에만 TL 전체로 봅니다.
+//    SP 가 따로 나열돼 있으면 나열된 SP 만 영향 대상이므로 TL 표기는 무시합니다.
+// 3) 2)로 걸린 경우에 한해, fixedIn 이 같은 TL 의 SP 이고 조회 버전이 그 이상이면 이미 수정된 것으로 제외합니다.
+//    versions 에 SP 가 명시된 경우는 fixedIn 과 모순되더라도 숨기지 않습니다(필요한 수정이 가려지는 쪽이 더 위험).
+const SPX=/^\\d{4}-\\d{2}-\\d{2}$/;
+const hit=(r,l)=>{
+  if(r.v.some(v=>v===l||v.startsWith(l+'-')))return true;
+  const tl=l.slice(0,7);
+  if(!r.v.includes(tl)||r.v.some(v=>v.length>7&&v.startsWith(tl+'-')))return false;
+  return !(SPX.test(r.x)&&r.x.slice(0,7)===tl&&l>=r.x);
+};
+// [열 제목, 정렬 값]. 빈 값은 정렬 방향과 관계없이 항상 맨 아래로 보냅니다.
+const COLS=[['발행일',r=>r.i],['구분',r=>r.t],['APAR / CVE',r=>r.n],['심각도',r=>r.c],['요약',r=>r.a],
+  ['efix 파일',r=>r.f.join(' ')],['재부팅',r=>r.r],['fixedIn',r=>r.x],['다운로드',r=>ok(r.d)?'1':'']];
+const out=$('lv-out'),ctl=$('lv-ctl'),sum=$('lv-sum');
+out.innerHTML='<div style="overflow:auto;max-height:520px"><table><thead><tr>'
+  +COLS.map((c,i)=>'<th id="lv-h'+i+'" data-i="'+i+'">'+c[0]+'</th>').join('')
+  +'</tr></thead><tbody id="lv-tb"></tbody></table></div>'
+  +'<div style="padding:10px 16px"><div style="color:#57606a;font-size:12px;margin-bottom:4px">efix 파일 목록 (현재 필터 기준, 중복 제거, 클릭하면 전체 선택)</div>'
+  +'<textarea id="lv-ta" readonly style="width:100%;height:120px;font:12px/1.4 Consolas,monospace" onfocus="this.select()"></textarea></div>';
+out.style.display='none';
+let cur=null,sk=0,sd='desc';
+const empty=v=>v===''||v==null||v==='null';
+function view(){
+  if(!cur)return;
+  const toks=$('lv-q').value.toLowerCase().split(/\\s+/).filter(Boolean);
+  const sev=$('lv-sev').value,reb=$('lv-reb').value,typ=$('lv-typ').value;
+  let rs=cur.rows.filter(r=>{
+    if(toks.length){const s=(r.n+' '+r.k+' '+r.a+' '+r.f.join(' ')+' '+r.x).toLowerCase();if(!toks.every(t=>s.includes(t)))return false}
+    if(sev&&!sev.split(',').includes(r.s))return false;
+    if(reb&&r.r!==reb)return false;
+    if(typ&&r.t!==typ)return false;
+    return true;
+  });
+  const f=COLS[sk][1],m=sd==='asc'?1:-1;
+  rs=rs.slice().sort((a,b)=>{
+    const x=f(a),y=f(b),ex=empty(x),ey=empty(y);
+    if(ex||ey)return ex&&ey?0:ex?1:-1;
+    const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
+    return m*c;
+  });
+  const fx=Array.from(new Set(rs.flatMap(r=>r.f)));
+  sum.textContent=cur.l+' : APAR '+rs.length+' / '+cur.rows.length+'건 · efix 파일 '+fx.length+'개 · 재부팅 필요 '+rs.filter(r=>r.r==='yes').length+'건';
+  $('lv-tb').innerHTML=rs.length?rs.map(r=>{
+    const d=r.i.length===8?r.i.slice(0,4)+'-'+r.i.slice(4,6)+'-'+r.i.slice(6):r.i;
+    const apar=ok(r.b)?'<a href="'+esc(r.b)+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>':esc(r.n);
+    const dl=ok(r.d)?'<a href="'+esc(r.d)+'" target="_blank" rel="noopener">다운로드</a>':esc(r.d&&r.d!=='null'?r.d:'');
+    const sv=r.s?'<span class="tag t-'+r.s+'">'+r.c.toFixed(1)+' '+r.s+'</span>':'';
+    return '<tr><td>'+esc(d)+'</td><td>'+esc(r.t)+'</td><td>'+apar+'</td><td>'+sv+'</td><td style="white-space:normal;min-width:260px">'+esc(r.a)
+      +'</td><td style="white-space:normal;word-break:break-all;min-width:240px">'+r.f.map(esc).join('<br>')+'</td><td>'+esc(r.r)+'</td><td>'+esc(r.x)+'</td><td>'+dl+'</td></tr>';
+  }).join(''):'<tr><td colspan="'+COLS.length+'" style="color:#57606a">조건에 맞는 APAR가 없습니다</td></tr>';
+  $('lv-ta').value=fx.join('\\n');
+  COLS.forEach((c,i)=>{const h=$('lv-h'+i);if(i===sk)h.setAttribute('data-d',sd);else h.removeAttribute('data-d')});
+}
+function pick(){
+  const v=inp.value.trim();
+  if(lvSet.has(v)){
+    cur={l:v,rows:D.filter(r=>hit(r,v)).sort((a,b)=>b.i.localeCompare(a.i))};
+    ctl.style.display='contents';out.style.display='';view();return;
+  }
+  cur=null;ctl.style.display='none';out.style.display='none';
+  if(!v){sum.textContent='';return}
+  const n=lv.filter(l=>l.includes(v)).length;
+  sum.textContent=n?'"'+v+'" 포함 버전 '+n+'개 - 목록에서 선택하세요':'일치하는 버전이 없습니다';
+}
+inp.addEventListener('input',pick);
+inp.addEventListener('change',pick);
+['lv-q','lv-sev','lv-reb','lv-typ'].forEach(id=>{const e=$(id);e.addEventListener('input',view);e.addEventListener('change',view)});
+out.addEventListener('click',e=>{
+  const th=e.target.closest('th[data-i]');
+  if(!th)return;
+  const i=+th.dataset.i;
+  if(i===sk)sd=sd==='asc'?'desc':'asc';else{sk=i;sd='asc'}
+  view();
+});
+})();
+"""
+
 # "CVE-2025-1:6.8" 형태가 기본이지만 "CVE-2015-8241:" + "5.9" 로 쪼개진 값도 있어 점수만 뽑습니다.
 _SCORE = re.compile(r"^(?:.*:)?(\d+(?:\.\d+)?)$")
 
@@ -180,13 +274,13 @@ def _parse(s):
 def _eos_tag(eosps, today):
     d = _parse(eosps)
     if not d:
-        return '<span class="tag t-soon">종료일 미정</span>' if eosps == "NA" else ""
+        return '<span class="tag t-soon">EoS 미정</span>' if eosps == "NA" else ""
     left = (d - today).days
     if left < 0:
-        return '<span class="tag t-eos">지원 종료</span>'
+        return '<span class="tag t-eos">EoS</span>'
     if left <= EOS_SOON_DAYS:
-        return f'<span class="tag t-soon">종료 D-{left}</span>'
-    return '<span class="tag t-ok">지원중</span>'
+        return f'<span class="tag t-soon">EoS D-{left}</span>'
+    return '<span class="tag t-ok">Service</span>'
 
 
 DESC = " data-d='desc'"
@@ -230,7 +324,7 @@ def _mtm_cell(value):
 
 
 def _table(rows, cols, today):
-    head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>지원 상태</th>"
+    head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>Service 상태</th>"
     body = []
     for r in rows:
         tds = "".join(
@@ -282,6 +376,25 @@ def _apar_table(rows):
     return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
 
 
+def _level_data(rows):
+    """AIX 레벨(TL-SP)이 지정된 APAR 만 추려 브라우저 조회용 최소 필드로 변환합니다."""
+    lvl = re.compile(r"^\d{4}-\d{2}(-\d{2})?(-\d{4})?$")
+    out = []
+    for r in rows:
+        if r.get("product") != "aix":
+            continue
+        vers = [v for v in r.get("versions") or [] if lvl.match(v)]
+        if not vers:
+            continue  # OpenSSH 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외
+        score = cvss_max(r)
+        out.append({"v": vers, "i": r.get("issued", ""), "t": r.get("type", ""), "n": r.get("aparNo", ""),
+                    "a": r.get("apAbstract", ""), "k": " ".join(r.get("aparNoSet") or []),
+                    "f": r.get("ifixes") or [], "r": r.get("reboot", ""),
+                    "x": r.get("fixedIn", ""), "b": r.get("bulletinUrl"), "d": r.get("downloadUrl"),
+                    "c": score, "s": severity(score)})
+    return out
+
+
 def _load(path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -305,16 +418,28 @@ def render(base_dir, cfg, state, history):
         failed = bool(st.get("error"))
         cls = "bad" if failed else "ok"
         sub = f"마지막 조회 {escape(st.get('last_check', '-'))}" + (" (실패)" if failed else "")
+        big = len(data[p])
+        if p != "apar":
+            # 지원 일정 데이터는 EoS 가 이미 지난 항목이 대부분이라, 큰 숫자는 Service 중(EoS 미정 포함)으로 보여줍니다.
+            ended = sum(1 for r in data[p] if (d := _parse(r.get("eosps"))) and d < today)
+            big = len(data[p]) - ended
+            sub = f"전체 {len(data[p])} · EoS {ended}<br>{sub}"
         cards.append(f"<div class='card {cls}'><div class='l'>{escape(NAMES.get(p, p.upper()))}</div>"
-                     f"<div class='v'>{len(data[p])}</div><div class='s'>{sub}</div></div>")
+                     f"<div class='v'>{big}</div><div class='s'>{sub}</div></div>")
     if "apar" in data:
         since = (today - timedelta(days=30)).strftime("%Y%m%d")
         recent_apar = [r for r in data["apar"] if r.get("issued", "") >= since]
-        crit = sum(1 for r in recent_apar if (cvss_max(r) or 0) >= 9)
-        high = sum(1 for r in recent_apar if 7 <= (cvss_max(r) or 0) < 9)
+        # 같은 APAR 가 AIX/VIOS, TL/SP 계열별로 여러 레코드로 올라오므로 (번호, 요약) 기준 고유 건수로 셉니다.
+        # 점수는 묶음 안의 가장 높은 CVSS 로 판정합니다.
+        uniq = {}
+        for r in recent_apar:
+            k = (r.get("aparNo", ""), r.get("apAbstract", ""))
+            uniq[k] = max(uniq.get(k) or 0, cvss_max(r) or 0)
+        crit = sum(1 for s in uniq.values() if s >= 9)
+        high = sum(1 for s in uniq.values() if 7 <= s < 9)
         cards.append(f"<div class='card {'warn' if crit else ''}'><div class='l'>최근 30일 발행 APAR</div>"
-                     f"<div class='v'>{len(recent_apar)}</div>"
-                     f"<div class='s'>Critical {crit} / High {high}</div></div>")
+                     f"<div class='v'>{len(uniq)}</div>"
+                     f"<div class='s'>Critical {crit} / High {high} · 레코드 {len(recent_apar)}건</div></div>")
     soon = sum(1 for rows in data.values() for r in rows
                if (d := _parse(r.get("eosps"))) and 0 <= (d - today).days <= EOS_SOON_DAYS)
     ended = sum(1 for rows in data.values() for r in rows
@@ -322,8 +447,8 @@ def render(base_dir, cfg, state, history):
     recent = [h for h in history if (today - datetime.fromisoformat(h["time"]).date()).days < 7]
     cards.append(f"<div class='card {'warn' if recent else ''}'><div class='l'>최근 7일 변경</div>"
                  f"<div class='v'>{len(recent)}</div><div class='s'>전체 이력 {len(history)}건</div></div>")
-    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>지원 종료 임박 ({EOS_SOON_DAYS}일 이내)</div>"
-                 f"<div class='v'>{soon}</div><div class='s'>이미 종료 {ended}건</div></div>")
+    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>EoS 임박 ({EOS_SOON_DAYS}일 이내)</div>"
+                 f"<div class='v'>{soon}</div><div class='s'>이미 EoS {ended}건</div></div>")
 
     # 변경 이력
     if history:
@@ -369,9 +494,34 @@ def render(base_dir, cfg, state, history):
             "<select id='f-type' onchange='filt()'><option value=''>구분: 전체</option>"
             "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select></span>")
 
+    level_section = level_script = ""
+    if "apar" in data:
+        level_json = json.dumps(_level_data(data["apar"]), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        level_script = f"<script>{LEVEL_JS.replace('__DATA__', level_json)}</script>"
+        level_section = (
+            "<section><h2>AIX 버전별 설치 필요 efix (AIX TL-SP)</h2>"
+            "<div class='bar'>"
+            "<input id='lv-in' list='lv-list' autocomplete='off' placeholder='AIX 버전 입력 또는 선택 (예: 7300-02-01)'>"
+            "<datalist id='lv-list'></datalist>"
+            "<span id='lv-ctl' style='display:none'>"
+            "<input id='lv-q' placeholder='검색 (APAR, CVE, 요약, efix 파일명 - 공백으로 여러 단어)'>"
+            "<select id='lv-sev'><option value=''>심각도: 전체</option>"
+            "<option value='critical'>Critical (9.0+)</option><option value='critical,high'>High 이상 (7.0+)</option>"
+            "<option value='critical,high,medium'>Medium 이상 (4.0+)</option></select>"
+            "<select id='lv-typ'><option value=''>구분: 전체</option>"
+            "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select>"
+            "<select id='lv-reb'><option value=''>재부팅: 전체</option>"
+            "<option value='yes'>필요(yes)</option><option value='no'>불필요(no)</option><option value='LU'>LU</option></select>"
+            "</span><span class='cnt' id='lv-sum'></span></div>"
+            "<div class='empty' style='font-size:12px'>선택한 버전이 영향 대상(versions)에 포함된 APAR의 efix를 모아 보여줍니다. "
+            "열 제목을 클릭하면 정렬됩니다. fixedIn 이상으로 업그레이드하면 해당 efix는 필요 없습니다. "
+            "TL 단위(예: 7200-05)로만 표기된 APAR는 fixedIn이 조회 버전 이하일 때 제외됩니다. "
+            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(APAR 탭의 filesets 확인).</div>"
+            "<div id='lv-out'></div></section>")
+
     html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <title>IBM FLRT Monitor</title><style>{CSS}</style></head><body>
-<header><h1>IBM FLRT Monitor (AIX APAR / 지원일정 / Firmware)</h1>
+<header><h1>IBM FLRT Monitor (AIX APAR / AIX·FW 버전 정보)</h1>
 <div class="sub">갱신: {datetime.now():%Y-%m-%d %H:%M} · 데이터 출처: esupport.ibm.com/customercare/flrt</div></header>
 <main>
 <div class="cards">{''.join(cards)}</div>
@@ -381,5 +531,6 @@ def render(base_dir, cfg, state, history):
 <div class="bar"><input id="q" placeholder="검색 (버전, MTM, APAR, CVE 등)" oninput="filt()">{apar_filters}
 <span class="cnt" id="cnt"></span></div>
 {panes}</section>
-</main><script>{JS}</script></body></html>"""
+{level_section}
+</main><script>{JS}</script>{level_script}</body></html>"""
     (base_dir / cfg["dashboard_file"]).write_text(html, encoding="utf-8")
