@@ -25,11 +25,10 @@ env:
   PYTHONUTF8: "1"
 
 jobs:
-  monitor:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      monitor_outcome: ${{ steps.monitor.outcome }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +37,7 @@ jobs:
           python-version: "3.12"
 
       # 조회에 일부 실패해도 성공한 데이터의 스냅샷은 저장해야 다음 날 같은 알림이 반복되지 않으므로
-      # 실패를 허용하고, 커밋/배포 후 마지막 단계에서 실패 처리합니다.
+      # 실패를 허용하고, 커밋/배포 후 deploy job 마지막 단계에서 실패 처리합니다.
       - name: Run monitor
         id: monitor
         continue-on-error: true
@@ -67,12 +66,20 @@ jobs:
         with:
           path: _site
 
+  # 업로드와 배포를 별도 job으로 분리해야 아티팩트가 조회 가능해진 뒤 배포됩니다(공식 권장 구조).
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
       - name: Fail if monitor failed
-        if: steps.monitor.outcome == 'failure'
+        if: needs.build.outputs.monitor_outcome == 'failure'
         run: |
-          echo "::error::flrt_monitor.py 실행 실패 (일부 데이터 조회 실패 등). 위 Run monitor 로그를 확인하세요."
+          echo "::error::flrt_monitor.py 실행 실패 (일부 데이터 조회 실패 등). build job의 Run monitor 로그를 확인하세요."
           exit 1
