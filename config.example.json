@@ -1,0 +1,15 @@
+﻿{
+  "products": ["apar", "aix", "fw"],
+  "ignore_fields": ["inputurl", "updateurl", "upgradeurl"],
+  "webhook_url": "",
+  "email": {
+    "enabled": false,
+    "smtp_host": "smtp.example.com",
+    "smtp_port": 587,
+    "use_starttls": true,
+    "username": "user@example.com",
+    "password_env": "FLRT_SMTP_PASSWORD",
+    "from": "flrt-monitor@example.com",
+    "to": ["admin@example.com"]
+  }
+}

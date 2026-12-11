@@ -1,0 +1,311 @@
+"""스냅샷, 변경 이력, 실행 상태로 정적 dashboard.html 을 생성합니다."""
+import json
+import re
+from datetime import date, datetime, timedelta
+from html import escape
+
+EOS_SOON_DAYS = 180
+NAMES = {"apar": "APAR(보안/HIPER)", "aix": "AIX 지원일정", "fw": "FW 지원일정"}
+
+CSS = """
+*{box-sizing:border-box}
+body{font:14px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1f2328}
+header{background:#161616;color:#fff;padding:16px 28px}
+header h1{margin:0;font-size:18px;font-weight:600}
+header .sub{color:#c6c6c6;font-size:12px;margin-top:2px}
+main{max-width:1280px;margin:0 auto;padding:20px 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:14px 16px}
+.card .l{color:#57606a;font-size:12px}
+.card .v{font-size:26px;font-weight:600}
+.card .s{font-size:12px;color:#57606a}
+.card.warn .v{color:#b45309}.card.bad .v{color:#da1e28}.card.ok .v{color:#198038}
+section{background:#fff;border:1px solid #e0e0e0;border-radius:4px;margin-bottom:20px}
+section>h2{margin:0;padding:12px 16px;font-size:15px;border-bottom:1px solid #e0e0e0}
+.wrap{overflow:auto;max-height:560px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 12px;border-bottom:1px solid #eee;white-space:nowrap}
+th{position:sticky;top:0;background:#f4f5f7;font-weight:600;z-index:1;cursor:pointer;user-select:none}
+th:hover{background:#e8eaed}
+th[data-d=asc]::after{content:" \\25B2";color:#0f62fe;font-size:10px}
+th[data-d=desc]::after{content:" \\25BC";color:#0f62fe;font-size:10px}
+tr:hover td{background:#fafbfc}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;font-size:11px;font-weight:600}
+.t-added,.t-ok{background:#defbe6;color:#198038}
+.t-removed,.t-eos,.t-critical{background:#fff1f1;color:#da1e28}
+.t-changed,.t-soon,.t-medium{background:#fcf4d6;color:#8a6100}
+.t-high{background:#ffe8d6;color:#c2410c}
+.t-low{background:#e5f0ff;color:#0043ce}
+.empty{padding:16px;color:#57606a}
+.bar{padding:10px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar input{width:320px;padding:6px 10px;border:1px solid #c6c6c6;border-radius:3px;font:inherit}
+.bar select{padding:6px 8px;border:1px solid #c6c6c6;border-radius:3px;font:inherit;background:#fff}
+.bar .cnt{color:#57606a;font-size:12px;margin-left:auto}
+.tabs{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid #e0e0e0}
+.tabs button{border:0;background:none;padding:8px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{border-color:#0f62fe;color:#0f62fe;font-weight:600}
+.err{color:#da1e28}
+a{color:#0f62fe;text-decoration:none}
+"""
+
+JS = """
+function show(p){
+  document.querySelectorAll('.pane').forEach(e=>e.style.display=e.id==='pane-'+p?'':'none');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  const af=document.getElementById('apar-filters');
+  if(af)af.style.display=p==='apar'?'contents':'none';
+  filt();
+}
+function filt(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const g=id=>{const e=document.getElementById(id);return e?e.value:''};
+  const sev=g('f-sev'),prod=g('f-prod'),typ=g('f-type');
+  let shown=0,total=0;
+  document.querySelectorAll('.pane').forEach(p=>{
+    if(p.style.display==='none')return;
+    p.querySelectorAll('tbody tr').forEach(r=>{
+      const d=r.dataset;
+      let ok=(d.s||r.textContent).toLowerCase().includes(q);
+      if(ok&&d.sev!==undefined){
+        if(sev&&!sev.split(',').includes(d.sev))ok=false;
+        if(prod&&d.prod!==prod)ok=false;
+        if(typ&&d.type!==typ)ok=false;
+      }
+      r.style.display=ok?'':'none';
+      total++;if(ok)shown++;
+    });
+  });
+  const c=document.getElementById('cnt');
+  if(c)c.textContent=shown+' / '+total+'건';
+}
+function sortBy(th){
+  const t=th.closest('table'),i=th.cellIndex,asc=th.dataset.d!=='asc';
+  t.querySelectorAll('th').forEach(h=>h.removeAttribute('data-d'));
+  th.dataset.d=asc?'asc':'desc';
+  const tb=t.tBodies[0],rows=Array.from(tb.rows);
+  const val=r=>{const c=r.cells[i];return c.dataset.v!==undefined?c.dataset.v:c.textContent.trim()};
+  rows.sort((a,b)=>{
+    const x=val(a),y=val(b);
+    if(x===y)return 0;
+    if(x==='')return 1;
+    if(y==='')return -1;
+    return (asc?1:-1)*x.localeCompare(y,undefined,{numeric:true});
+  });
+  rows.forEach(r=>tb.appendChild(r));
+}
+document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>sortBy(th)));
+filt();
+"""
+
+# "CVE-2025-1:6.8" 형태가 기본이지만 "CVE-2015-8241:" + "5.9" 로 쪼개진 값도 있어 점수만 뽑습니다.
+_SCORE = re.compile(r"^(?:.*:)?(\d+(?:\.\d+)?)$")
+
+
+def cvss_max(row):
+    best = None
+    for c in row.get("cvss") or []:
+        m = _SCORE.match(str(c).strip())
+        if m:
+            s = float(m.group(1))
+            if s <= 10 and (best is None or s > best):
+                best = s
+    return best
+
+
+def severity(score):
+    if score is None:
+        return ""
+    if score >= 9:
+        return "critical"
+    if score >= 7:
+        return "high"
+    if score >= 4:
+        return "medium"
+    return "low"
+
+
+def _parse(s):
+    try:
+        return datetime.strptime(s, "%Y.%m.%d").date()
+    except (ValueError, TypeError):
+        return None
+
+
+def _eos_tag(eosps, today):
+    d = _parse(eosps)
+    if not d:
+        return '<span class="tag t-soon">미확정</span>' if eosps == "NA" else ""
+    left = (d - today).days
+    if left < 0:
+        return '<span class="tag t-eos">EoS 종료</span>'
+    if left <= EOS_SOON_DAYS:
+        return f'<span class="tag t-soon">D-{left}</span>'
+    return '<span class="tag t-ok">지원중</span>'
+
+
+DESC = " data-d='desc'"
+# 값 컬럼 -> URL 컬럼. 값이 있으면 항상 URL도 있음(데이터 확인 완료).
+URL_OF = {"input": "inputurl", "update": "updateurl", "upgrade": "upgradeurl"}
+
+
+def _ok(url):
+    return isinstance(url, str) and url.startswith(("http://", "https://", "ftp://"))
+
+
+def _a(url, text):
+    """유효한 URL이면 링크, 아니면 텍스트만 반환합니다."""
+    if text and _ok(url):
+        return f"<a href=\"{escape(url)}\" target=\"_blank\" rel=\"noopener\">{escape(text)}</a>"
+    return escape(text or "")
+
+
+def _table(rows, cols, today):
+    head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>EoS 상태</th>"
+    body = []
+    for r in rows:
+        tds = "".join(
+            f"<td>{_a(r.get(URL_OF[c]), str(r.get(c, ''))) if c in URL_OF else escape(str(r.get(c, '')))}</td>"
+            for c in cols)
+        body.append(f"<tr>{tds}<td data-v=\"{escape(r.get('eosps', ''))}\">{_eos_tag(r.get('eosps'), today)}</td></tr>")
+    return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+
+
+def _apar_table(rows):
+    heads = ["발행일", "제품", "구분", "APAR / CVE", "요약", "CVSS", "fixedIn", "재부팅", "대상 버전", "권고문", "다운로드"]
+    body = []
+    for r in rows:
+        score = cvss_max(r)
+        sev = severity(score)
+        vers = r.get("versions") or []
+        vtxt = ", ".join(vers[:3]) + (f" 외 {len(vers) - 3}" if len(vers) > 3 else "")
+        issued = r.get("issued", "")
+        issued_txt = f"{issued[:4]}-{issued[4:6]}-{issued[6:]}" if len(issued) == 8 else issued
+        abstract = r.get("apAbstract", "")
+        abs_txt = abstract if len(abstract) <= 110 else abstract[:107] + "..."
+        bu, du = r.get("bulletinUrl"), r.get("downloadUrl")
+        bulletin = _a(bu, "보기") if _ok(bu) else ""
+        if _ok(du):
+            download = _a(du, "받기")
+        elif du not in (None, "", "null"):
+            download = escape(str(du))  # 'See advisory', 'Out of Support' 등 안내 문구
+        else:
+            download = ""
+        cvss_cell = (f"<td data-v=\"{score:04.1f}\"><span class=\"tag t-{sev}\">{score:.1f} {sev.capitalize()}</span></td>"
+                     if score is not None else "<td data-v=\"\"></td>")
+        search = " ".join([r.get("aparNo", ""), *(r.get("aparNoSet") or []), abstract, *vers,
+                           *(r.get("cvss") or []), r.get("fixedIn", "")])
+        body.append(
+            f"<tr data-sev=\"{sev}\" data-prod=\"{escape(r.get('product', ''))}\" data-type=\"{escape(r.get('type', ''))}\""
+            f" data-s=\"{escape(search)}\">"
+            f"<td>{escape(issued_txt)}</td><td>{escape(r.get('product', ''))}</td><td>{escape(r.get('type', ''))}</td>"
+            f"<td>{_a(r.get('bulletinUrl'), r.get('aparNo', ''))}</td>"
+            f"<td title=\"{escape(abstract)}\">{escape(abs_txt)}</td>"
+            f"{cvss_cell}<td>{escape(r.get('fixedIn', ''))}</td><td>{escape(r.get('reboot', ''))}</td>"
+            f"<td title=\"{escape(', '.join(vers))}\">{escape(vtxt)}</td>"
+            f"<td data-v=\"{'1' if bulletin.startswith('<a') else ''}\">{bulletin}</td>"
+            f"<td data-v=\"{'1' if download.startswith('<a') else ''}\">{download}</td></tr>")
+    head = "".join(f"<th{DESC if h == '발행일' else ''}>{h}</th>" for h in heads)
+    return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+
+
+def _load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _sorted_rows(product, rows):
+    if product == "apar":
+        return sorted(rows, key=lambda r: r.get("issued", ""), reverse=True)
+    return sorted(rows, key=lambda r: (r.get("ga", ""), r.get("input", "")), reverse=True)
+
+
+def render(base_dir, cfg, state, history):
+    today = date.today()
+    products = cfg["products"]
+    snap_dir = base_dir / cfg["snapshot_dir"]
+    data = {p: _sorted_rows(p, _load(snap_dir / f"{p}.json", {}).values()) for p in products}
+
+    # 요약 카드
+    cards = []
+    for p in products:
+        st = state.get(p, {})
+        failed = bool(st.get("error"))
+        cls = "bad" if failed else "ok"
+        sub = f"마지막 조회 {escape(st.get('last_check', '-'))}" + (" (실패)" if failed else "")
+        cards.append(f"<div class='card {cls}'><div class='l'>{escape(NAMES.get(p, p.upper()))}</div>"
+                     f"<div class='v'>{len(data[p])}</div><div class='s'>{sub}</div></div>")
+    if "apar" in data:
+        since = (today - timedelta(days=30)).strftime("%Y%m%d")
+        recent_apar = [r for r in data["apar"] if r.get("issued", "") >= since]
+        crit = sum(1 for r in recent_apar if (cvss_max(r) or 0) >= 9)
+        high = sum(1 for r in recent_apar if 7 <= (cvss_max(r) or 0) < 9)
+        cards.append(f"<div class='card {'warn' if crit else ''}'><div class='l'>최근 30일 발행 APAR</div>"
+                     f"<div class='v'>{len(recent_apar)}</div>"
+                     f"<div class='s'>Critical {crit} / High {high}</div></div>")
+    soon = sum(1 for rows in data.values() for r in rows
+               if (d := _parse(r.get("eosps"))) and 0 <= (d - today).days <= EOS_SOON_DAYS)
+    ended = sum(1 for rows in data.values() for r in rows
+                if (d := _parse(r.get("eosps"))) and d < today)
+    recent = [h for h in history if (today - datetime.fromisoformat(h["time"]).date()).days < 7]
+    cards.append(f"<div class='card {'warn' if recent else ''}'><div class='l'>최근 7일 변경</div>"
+                 f"<div class='v'>{len(recent)}</div><div class='s'>전체 이력 {len(history)}건</div></div>")
+    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>EoS 임박 ({EOS_SOON_DAYS}일 이내)</div>"
+                 f"<div class='v'>{soon}</div><div class='s'>이미 종료 {ended}건</div></div>")
+
+    # 변경 이력
+    if history:
+        rows = []
+        label = {"added": "추가", "removed": "삭제", "changed": "변경"}
+        for h in reversed(history[-100:]):
+            rows.append(f"<tr><td>{escape(h['time'][:16].replace('T', ' '))}</td><td>{escape(h['product'])}</td>"
+                        f"<td><span class='tag t-{h['type']}'>{label[h['type']]}</span></td>"
+                        f"<td>{escape(h['key'])}</td><td>{escape(h['detail'])}</td></tr>")
+        hist_html = (f"<div class='wrap'><table><thead><tr><th{DESC}>시각</th><th>제품</th><th>구분</th><th>항목</th>"
+                     f"<th>상세</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+    else:
+        hist_html = "<div class='empty'>아직 감지된 변경이 없습니다. (최초 실행 이후 변경이 생기면 여기에 기록됩니다)</div>"
+
+    # 오류 표시
+    errs = "".join(f"<div class='err' style='padding:8px 16px'>{escape(p)}: {escape(s['error'])}</div>"
+                   for p, s in state.items() if s.get("error"))
+
+    cols = {"aix": ["input", "ga", "eosps", "nextpack", "update", "upgrade"],
+            "fw": ["input", "mtm", "ga", "eosps", "nextPack", "disruptive", "update", "upgrade"]}
+    tabs = "".join(f"<button data-p='{p}' onclick=\"show('{p}')\" class='{'on' if i == 0 else ''}'>"
+                   f"{escape(NAMES.get(p, p.upper()))} ({len(data[p])})</button>" for i, p in enumerate(products))
+    hidden = " style='display:none'"
+
+    def pane_body(p):
+        if p == "apar":
+            return _apar_table(data[p])
+        return _table(data[p], cols.get(p, ["input", "ga", "eosps"]), today)
+
+    panes = "".join(f"<div class='pane' id='pane-{p}'{'' if i == 0 else hidden}>{pane_body(p)}</div>"
+                    for i, p in enumerate(products))
+
+    apar_filters = ""
+    if "apar" in products:
+        vis = "contents" if products[0] == "apar" else "none"
+        apar_filters = (
+            f"<span id='apar-filters' style='display:{vis}'>"
+            "<select id='f-sev' onchange='filt()'><option value=''>심각도: 전체</option>"
+            "<option value='critical'>Critical (9.0+)</option><option value='critical,high'>High 이상 (7.0+)</option>"
+            "<option value='critical,high,medium'>Medium 이상 (4.0+)</option></select>"
+            "<select id='f-prod' onchange='filt()'><option value=''>제품: 전체</option>"
+            "<option value='aix'>AIX</option><option value='vios'>VIOS</option></select>"
+            "<select id='f-type' onchange='filt()'><option value=''>구분: 전체</option>"
+            "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select></span>")
+
+    html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<title>IBM FLRT Monitor</title><style>{CSS}</style></head><body>
+<header><h1>IBM FLRT Monitor (AIX APAR / 지원일정 / Firmware)</h1>
+<div class="sub">갱신: {datetime.now():%Y-%m-%d %H:%M} · 데이터 출처: esupport.ibm.com/customercare/flrt</div></header>
+<main>
+<div class="cards">{''.join(cards)}</div>
+<section><h2>변경 이력 (최근 100건)</h2>{errs}{hist_html}</section>
+<section><h2>현재 데이터</h2>
+<div class="tabs">{tabs}</div>
+<div class="bar"><input id="q" placeholder="검색 (버전, MTM, APAR, CVE 등)" oninput="filt()">{apar_filters}
+<span class="cnt" id="cnt"></span></div>
+{panes}</section>
+</main><script>{JS}</script></body></html>"""
+    (base_dir / cfg["dashboard_file"]).write_text(html, encoding="utf-8")

@@ -1,0 +1,8 @@
+# 실행 때마다 재생성되는 산출물 (대시보드는 Pages로 배포)
+dashboard.html
+flrt_monitor.log
+__pycache__/
+_site/
+
+# 비밀값이 들어갈 수 있는 로컬 설정 (예시는 config.example.json)
+config.json
