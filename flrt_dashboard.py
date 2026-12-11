@@ -178,12 +178,12 @@ def _parse(s):
 def _eos_tag(eosps, today):
     d = _parse(eosps)
     if not d:
-        return '<span class="tag t-soon">미확정</span>' if eosps == "NA" else ""
+        return '<span class="tag t-soon">종료일 미정</span>' if eosps == "NA" else ""
     left = (d - today).days
     if left < 0:
-        return '<span class="tag t-eos">EoS 종료</span>'
+        return '<span class="tag t-eos">지원 종료</span>'
     if left <= EOS_SOON_DAYS:
-        return f'<span class="tag t-soon">D-{left}</span>'
+        return f'<span class="tag t-soon">종료 D-{left}</span>'
     return '<span class="tag t-ok">지원중</span>'
 
 
@@ -222,7 +222,7 @@ def _mtm_cell(value):
 
 
 def _table(rows, cols, today):
-    head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>EoS 상태</th>"
+    head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>지원 상태</th>"
     body = []
     for r in rows:
         tds = "".join(
@@ -311,7 +311,7 @@ def render(base_dir, cfg, state, history):
     recent = [h for h in history if (today - datetime.fromisoformat(h["time"]).date()).days < 7]
     cards.append(f"<div class='card {'warn' if recent else ''}'><div class='l'>최근 7일 변경</div>"
                  f"<div class='v'>{len(recent)}</div><div class='s'>전체 이력 {len(history)}건</div></div>")
-    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>EoS 임박 ({EOS_SOON_DAYS}일 이내)</div>"
+    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>지원 종료 임박 ({EOS_SOON_DAYS}일 이내)</div>"
                  f"<div class='v'>{soon}</div><div class='s'>이미 종료 {ended}건</div></div>")
 
     # 변경 이력
