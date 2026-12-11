@@ -27,6 +27,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:6px 12px;border-bottom:1px solid #eee;white-space:nowrap}
 td{overflow:hidden;text-overflow:ellipsis}
 th{position:sticky;top:0;background:#f4f5f7;font-weight:600;z-index:1;cursor:pointer;user-select:none;overflow:hidden;text-overflow:ellipsis}
+td.mtm{white-space:normal;word-break:break-word;min-width:0}
+.mmore,.mless{font-size:11px;white-space:nowrap}
 .rz{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize}
 .rz:hover{background:rgba(15,98,254,.35)}
 th:hover{background:#e8eaed}
@@ -127,6 +129,14 @@ function sortBy(th){
   rows.forEach(r=>tb.appendChild(r));
 }
 document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>sortBy(th)));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.mmore,.mless');
+  if(!a)return;
+  e.preventDefault();
+  const c=a.closest('td'),open=a.classList.contains('mmore');
+  c.querySelector('.mshort').hidden=open;
+  c.querySelector('.mfull').hidden=!open;
+});
 initAll();
 filt();
 """
@@ -193,11 +203,30 @@ def _a(url, text):
     return escape(text or "")
 
 
+MTM_SHOW = 3
+
+
+def _mtm_cell(value):
+    """쉼표로 구분된 장비 모델 목록. 앞 MTM_SHOW개만 보이고 나머지는 클릭해서 펼칩니다."""
+    items = [x.strip() for x in (value or "").split(",") if x.strip()]
+    if not items:
+        return "<td></td>"
+    full = ", ".join(items)
+    shown = ", ".join(items[:MTM_SHOW])
+    if len(items) <= MTM_SHOW:
+        return f"<td class='mtm' data-v=\"{escape(full)}\">{escape(shown)}</td>"
+    more = len(items) - MTM_SHOW
+    return (f"<td class='mtm' data-v=\"{escape(full)}\"><span class='mshort'>{escape(shown)} "
+            f"<a href='#' class='mmore' title=\"{escape(full)}\">외 {more}개</a></span>"
+            f"<span class='mfull' hidden>{escape(full)} <a href='#' class='mless'>접기</a></span></td>")
+
+
 def _table(rows, cols, today):
     head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>EoS 상태</th>"
     body = []
     for r in rows:
         tds = "".join(
+            _mtm_cell(r.get(c)) if c == "mtm" else
             f"<td>{_a(r.get(URL_OF[c]), str(r.get(c, ''))) if c in URL_OF else escape(str(r.get(c, '')))}</td>"
             for c in cols)
         body.append(f"<tr>{tds}<td data-v=\"{escape(r.get('eosps', ''))}\">{_eos_tag(r.get('eosps'), today)}</td></tr>")
