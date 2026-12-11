@@ -245,6 +245,10 @@ def run(cfg):
         logging.info("baseline 저장: %s", baselines)
     if all_lines:
         notify(cfg, f"FLRT 변경 감지 ({datetime.now():%Y-%m-%d %H:%M})", "\n".join(all_lines))
+        # GitHub Actions 에서 Issue 본문으로 쓰도록 변경 내용을 파일로도 남깁니다.
+        alert_file = os.environ.get("FLRT_ALERT_FILE")
+        if alert_file:
+            Path(alert_file).write_text("\n".join(all_lines), encoding="utf-8")
     if errors:
         notify(cfg, "FLRT 모니터링 오류", "\n".join(errors))
         return 1

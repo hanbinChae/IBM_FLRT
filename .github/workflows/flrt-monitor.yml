@@ -2,7 +2,7 @@ name: FLRT Monitor
 
 on:
   schedule:
-    - cron: "0 0 * * *" # 매일 00:00 UTC = 09:00 KST
+    - cron: "17 */3 * * *" # 3시간마다 (00,03,...,21시 UTC 17분 = 09,12,15,18,21,00,03,06시 KST). 정각은 지연/누락이 잦아 피함
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write # 스냅샷/이력 커밋
+  issues: write # 변경 감지 Issue 생성
   pages: write # Pages 배포
   id-token: write # Pages 배포 인증
 
@@ -29,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       monitor_outcome: ${{ steps.monitor.outcome }}
+      deploy: ${{ steps.plan.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,32 +45,76 @@ jobs:
         continue-on-error: true
         env:
           FLRT_WEBHOOK_URL: ${{ secrets.FLRT_WEBHOOK_URL }}
+          FLRT_ALERT_FILE: ${{ runner.temp }}/flrt_alert.txt
         run: python flrt_monitor.py
 
+      # state.json 은 매 실행마다 last_check 가 바뀌므로 변경 판단에서 제외합니다.
+      # 스냅샷/이력이 실제로 바뀐 경우에만 state.json 과 함께 커밋합니다.
       - name: Commit snapshots and history
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add snapshots history.json state.json
+          git add snapshots history.json
           if git diff --cached --quiet; then
-            echo "커밋할 변경 없음"
+            echo "커밋할 데이터 변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "data: $(date +%F)"
+            git add state.json
+            git commit -m "data: $(date +%F\ %H:%M)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 변경이 감지되어 알림 파일이 생겼다면 Issue 를 만듭니다. GitHub 이 구독자에게 메일/앱 푸시를 보냅니다.
+      # 커밋/푸시 이후에 실행하므로, 푸시가 실패하면 Issue 없이 다음 실행에서 같은 변경을 다시 감지합니다.
+      - name: Create issue on change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT_FILE: ${{ runner.temp }}/flrt_alert.txt
+        run: |
+          if [ -s "$ALERT_FILE" ]; then
+            {
+              echo '```'
+              cat "$ALERT_FILE"
+              echo '```'
+              echo
+              echo "실행: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            } > "$RUNNER_TEMP/issue_body.md"
+            gh issue create --title "FLRT 변경 감지 ($(date '+%Y-%m-%d %H:%M'))" --body-file "$RUNNER_TEMP/issue_body.md"
+          else
+            echo "변경 알림 없음 - Issue 생략"
+          fi
+
+      # 데이터가 바뀌었거나, 수동/푸시 실행이거나, 하루 한 번(09시대 KST)이면 배포합니다.
+      # 하루 한 번 배포는 대시보드의 '지원 종료 D-N', '최근 N일' 같은 날짜 기준 값을 갱신하기 위함입니다.
+      - name: Decide deploy
+        id: plan
+        run: |
+          if [ "${{ steps.commit.outputs.changed }}" = "true" ] \
+            || [ "${{ github.event_name }}" != "schedule" ] \
+            || [ "$(date +%H)" = "09" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "데이터 변경 없음 - 배포 생략"
           fi
 
       - name: Prepare site
+        if: steps.plan.outputs.deploy == 'true'
         run: |
           mkdir _site
           cp dashboard.html _site/index.html
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.plan.outputs.deploy == 'true'
         with:
           path: _site
 
   # 업로드와 배포를 별도 job으로 분리해야 아티팩트가 조회 가능해진 뒤 배포됩니다(공식 권장 구조).
   deploy:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -78,8 +124,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  # 배포를 생략한 실행에서도 모니터 실패는 반드시 실패로 표시합니다.
+  report:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.monitor_outcome == 'failure'
+    runs-on: ubuntu-latest
+    steps:
       - name: Fail if monitor failed
-        if: needs.build.outputs.monitor_outcome == 'failure'
         run: |
           echo "::error::flrt_monitor.py 실행 실패 (일부 데이터 조회 실패 등). build job의 Run monitor 로그를 확인하세요."
           exit 1
