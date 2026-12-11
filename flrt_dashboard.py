@@ -27,7 +27,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:6px 12px;border-bottom:1px solid #eee;white-space:nowrap}
 td{overflow:hidden;text-overflow:ellipsis}
 th{position:sticky;top:0;background:#f4f5f7;font-weight:600;z-index:1;cursor:pointer;user-select:none;overflow:hidden;text-overflow:ellipsis}
-td.mtm{white-space:normal;word-break:break-word;min-width:0}
+td.mtm,td.wc{white-space:normal;word-break:break-word;min-width:0;line-height:1.45}
+#pane-apar td{vertical-align:top}
+.mscroll{display:block;max-height:130px;overflow-y:auto;padding-right:4px}
 .mmore,.mless{font-size:11px;white-space:nowrap}
 .rz{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize}
 .rz:hover{background:rgba(15,98,254,.35)}
@@ -206,9 +208,9 @@ def _a(url, text):
 MTM_SHOW = 3
 
 
-def _mtm_cell(value):
-    """쉼표로 구분된 장비 모델 목록. 앞 MTM_SHOW개만 보이고 나머지는 클릭해서 펼칩니다."""
-    items = [x.strip() for x in (value or "").split(",") if x.strip()]
+def _list_cell(items, suffix="개"):
+    """목록 값. 앞 MTM_SHOW개만 보이고 '외 N'을 클릭하면 전체가 펼쳐집니다(접기로 복귀)."""
+    items = [str(x).strip() for x in items if str(x).strip()]
     if not items:
         return "<td></td>"
     full = ", ".join(items)
@@ -217,8 +219,14 @@ def _mtm_cell(value):
         return f"<td class='mtm' data-v=\"{escape(full)}\">{escape(shown)}</td>"
     more = len(items) - MTM_SHOW
     return (f"<td class='mtm' data-v=\"{escape(full)}\"><span class='mshort'>{escape(shown)} "
-            f"<a href='#' class='mmore' title=\"{escape(full)}\">외 {more}개</a></span>"
-            f"<span class='mfull' hidden>{escape(full)} <a href='#' class='mless'>접기</a></span></td>")
+            f"<a href='#' class='mmore' title=\"클릭하면 전체 {len(items)}개 표시\">외 {more}{suffix}</a></span>"
+            f"<span class='mfull' hidden><span class='mscroll'>{escape(full)}</span>"
+            f"<a href='#' class='mless'>접기</a></span></td>")
+
+
+def _mtm_cell(value):
+    """쉼표로 구분된 장비 모델 문자열(FW mtm)."""
+    return _list_cell((value or "").split(","))
 
 
 def _table(rows, cols, today):
@@ -233,6 +241,11 @@ def _table(rows, cols, today):
     return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
 
 
+# 컬럼 폭(px). 긴 텍스트(요약/fixedIn/대상 버전)는 줄바꿈해서 폭을 고정하고, 짧은 값은 한 줄로 둡니다.
+APAR_W = {"발행일": 92, "제품": 58, "구분": 58, "APAR / CVE": 140, "요약": 300, "CVSS": 108,
+          "fixedIn": 120, "재부팅": 66, "대상 버전": 210, "권고문": 66, "다운로드": 118}
+
+
 def _apar_table(rows):
     heads = ["발행일", "제품", "구분", "APAR / CVE", "요약", "CVSS", "fixedIn", "재부팅", "대상 버전", "권고문", "다운로드"]
     body = []
@@ -240,15 +253,13 @@ def _apar_table(rows):
         score = cvss_max(r)
         sev = severity(score)
         vers = r.get("versions") or []
-        vtxt = ", ".join(vers[:3]) + (f" 외 {len(vers) - 3}" if len(vers) > 3 else "")
         issued = r.get("issued", "")
         issued_txt = f"{issued[:4]}-{issued[4:6]}-{issued[6:]}" if len(issued) == 8 else issued
         abstract = r.get("apAbstract", "")
-        abs_txt = abstract if len(abstract) <= 110 else abstract[:107] + "..."
         bu, du = r.get("bulletinUrl"), r.get("downloadUrl")
         bulletin = _a(bu, "보기") if _ok(bu) else ""
         if _ok(du):
-            download = _a(du, "받기")
+            download = _a(du, "다운로드 URL")
         elif du not in (None, "", "null"):
             download = escape(str(du))  # 'See advisory', 'Out of Support' 등 안내 문구
         else:
@@ -262,12 +273,12 @@ def _apar_table(rows):
             f" data-s=\"{escape(search)}\">"
             f"<td>{escape(issued_txt)}</td><td>{escape(r.get('product', ''))}</td><td>{escape(r.get('type', ''))}</td>"
             f"<td>{_a(r.get('bulletinUrl'), r.get('aparNo', ''))}</td>"
-            f"<td title=\"{escape(abstract)}\">{escape(abs_txt)}</td>"
-            f"{cvss_cell}<td>{escape(r.get('fixedIn', ''))}</td><td>{escape(r.get('reboot', ''))}</td>"
-            f"<td title=\"{escape(', '.join(vers))}\">{escape(vtxt)}</td>"
+            f"<td class='wc'>{escape(abstract)}</td>"
+            f"{cvss_cell}<td class='wc'>{escape(r.get('fixedIn', ''))}</td><td>{escape(r.get('reboot', ''))}</td>"
+            f"{_list_cell(vers, '')}"
             f"<td data-v=\"{'1' if bulletin.startswith('<a') else ''}\">{bulletin}</td>"
             f"<td data-v=\"{'1' if download.startswith('<a') else ''}\">{download}</td></tr>")
-    head = "".join(f"<th{DESC if h == '발행일' else ''}>{h}</th>" for h in heads)
+    head = "".join(f"<th{DESC if h == '발행일' else ''} style='width:{APAR_W[h]}px'>{h}</th>" for h in heads)
     return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
 
 
