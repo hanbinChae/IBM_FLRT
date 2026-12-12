@@ -2,7 +2,7 @@ name: FLRT Monitor
 
 on:
   schedule:
-    - cron: "17 */3 * * *" # 3시간마다 (00,03,...,21시 UTC 17분 = 09,12,15,18,21,00,03,06시 KST). 정각은 지연/누락이 잦아 피함
+    - cron: "17 */2 * * *" # 2시간마다 (UTC 짝수시 17분 = KST 09,11,13,...,07시). 정각은 지연/누락이 잦아 피하고, 일부 누락돼도 다음 회차가 보완
   workflow_dispatch:
   push:
     branches: [main]
@@ -86,14 +86,15 @@ jobs:
             echo "변경 알림 없음 - Issue 생략"
           fi
 
-      # 데이터가 바뀌었거나, 수동/푸시 실행이거나, 하루 한 번(09시대 KST)이면 배포합니다.
+      # 데이터가 바뀌었거나, 수동/푸시 실행이거나, 하루 한 번(09~11시 KST)이면 배포합니다.
       # 하루 한 번 배포는 대시보드의 '지원 종료 D-N', '최근 N일' 같은 날짜 기준 값을 갱신하기 위함입니다.
+      # 예약 실행이 지연/누락돼도 놓치지 않도록 09시 한 번이 아닌 09~11시 구간(09시, 11시 회차)에서 허용합니다.
       - name: Decide deploy
         id: plan
         run: |
           if [ "${{ steps.commit.outputs.changed }}" = "true" ] \
             || [ "${{ github.event_name }}" != "schedule" ] \
-            || [ "$(date +%H)" = "09" ]; then
+            || { [ "$(date +%-H)" -ge 9 ] && [ "$(date +%-H)" -le 11 ]; }; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=false" >> "$GITHUB_OUTPUT"
