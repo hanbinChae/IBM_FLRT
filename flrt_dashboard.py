@@ -237,6 +237,19 @@ out.addEventListener('click',e=>{
 })();
 """
 
+# 파비콘: 별도 파일 없이 data URI 로 HTML 에 포함합니다(Pages 에는 dashboard.html 만 배포되므로).
+# IBM 로고(ibm.svg, 24x24 viewBox)의 path 를 IBM 블루(#0f62fe)로 칠한 것입니다.
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%230f62fe%22 d=%22"
+           "M0 16.144h4.667v.668H0zM0 14.862h4.667v.67H0zM1.33 13.583h2.003v.671H1.33zM1.33 12.305h2.003v.67H1.33zM1.33 11.025h2.003v.671H1.33zM1.33 9.744h2.003v.671H1.33zM0 8.466h4.667v.67H0zM0 7.187h4.667v.67H0z"
+           "M5.332 15.532h7.177c.12-.206.212-.433.267-.67H5.333v.67zM11.95 12.305H6.667v.67h5.843a2.67 2.67 0 00-.558-.67zM6.666 11.025v.671h5.285c.223-.188.41-.414.559-.671H6.666zM12.509 8.466H5.332v.67h7.443a2.891 2.891 0 00-.266-.67zM10.303 7.187H5.332v.67h6.685a2.522 2.522 0 00-1.714-.67z"
+           "M6.666 9.744h2v.671h-2zM10.667 10.415h2.092c.059-.214.09-.44.09-.671h-2.182v.671zM6.666 13.583h1.999v.671h-2zM10.667 13.583v.671h2.182c0-.23-.031-.457-.09-.671h-2.092zM5.332 16.807l4.97.007c.667 0 1.268-.257 1.717-.67H5.332v.663z"
+           "M13.334 16.144h3.332v.668h-3.332zM13.334 14.862h3.332v.67h-3.332zM14.665 13.583h2v.671h-2zM14.665 12.305h2v.67h-2zM17.594 8.466h-4.26v.67h4.49zM17.152 7.187h-3.818v.669h4.048z"
+           "M20.665 16.144H24v.668h-3.335zM20.665 14.862H24v.67h-3.335zM20.665 13.583h2v.671h-2zM20.665 12.305h2v.67h-2zM20.665 11.696h2v-.671h-3.811l-.188.542-.188-.542H14.665v.671h2v-.616l.213.616h3.575l.212-.616z"
+           "M22.666 9.744h-3.37l-.23.671h3.6zM20.183 7.187l-.231.669H24v-.669zM18.666 16.807l.23-.663h-.461zM18.224 15.532h.884l.238-.67h-1.357zM17.775 14.254h1.782l.235-.671h-2.253z"
+           "M17.327 12.975h2.679l.229-.67h-3.138zM14.665 10.415h3.602l-.231-.671h-3.371zM19.51 9.136H24v-.67h-4.262z"
+           "%22/%3E%3C/svg%3E")
+
+
 # "CVE-2025-1:6.8" 형태가 기본이지만 "CVE-2015-8241:" + "5.9" 로 쪼개진 값도 있어 점수만 뽑습니다.
 _SCORE = re.compile(r"^(?:.*:)?(\d+(?:\.\d+)?)$")
 
@@ -520,7 +533,9 @@ def render(base_dir, cfg, state, history):
             "<div id='lv-out'></div></section>")
 
     html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<title>IBM FLRT Monitor</title><style>{CSS}</style></head><body>
+<title>IBM FLRT Monitor</title>
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
+<style>{CSS}</style></head><body>
 <header><h1>IBM FLRT Monitor (AIX APAR / AIX·FW 버전 정보)</h1>
 <div class="sub">갱신: {datetime.now():%Y-%m-%d %H:%M} · 데이터 출처: esupport.ibm.com/customercare/flrt</div></header>
 <main>
