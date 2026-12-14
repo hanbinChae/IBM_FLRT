@@ -170,9 +170,18 @@ const hit=(r,l)=>{
   if(!r.v.includes(tl)||r.v.some(v=>v.length>7&&v.startsWith(tl+'-')))return false;
   return !(SPX.test(r.x)&&r.x.slice(0,7)===tl&&l>=r.x);
 };
+// 파일셋 표시: 파일셋 버전 앞 3자리는 TL 과 대응합니다(7.3.2.x = 7300-02). APAR 하나에 여러 TL 의 파일셋이 섞여 있으면
+// 조회 버전의 TL 에 해당하는 것만 보여주고, 하나도 없으면 전체를 보여줍니다.
+// 파일셋 4번째 자리는 SP 번호와 일정하게 대응하지 않으므로(SP별 파일셋 버전 데이터 없음) 범위는 참고용입니다.
+const fsFor=(r,l)=>{
+  const pre=l[0]+'.'+l[1]+'.'+(+l.slice(5,7))+'.';
+  const m=r.p.filter(p=>{const i=p.indexOf(':');return i>0&&p.slice(i+1).startsWith(pre)});
+  return m.length?m:r.p;
+};
+const fsName=p=>p.split(':')[0];
 // [열 제목, 정렬 값]. 빈 값은 정렬 방향과 관계없이 항상 맨 아래로 보냅니다.
 const COLS=[['발행일',r=>r.i],['구분',r=>r.t],['APAR / CVE',r=>r.n],['심각도',r=>r.c],['요약',r=>r.a],
-  ['efix 파일',r=>r.f.join(' ')],['재부팅',r=>r.r],['fixedIn',r=>r.x],['다운로드',r=>ok(r.d)?'1':'']];
+  ['파일셋',r=>r.fs.join(' ')],['efix 파일',r=>r.f.join(' ')],['재부팅',r=>r.r],['fixedIn',r=>r.x],['다운로드',r=>ok(r.d)?'1':'']];
 const out=$('lv-out'),ctl=$('lv-ctl'),sum=$('lv-sum');
 out.innerHTML='<div style="overflow:auto;max-height:520px"><table><thead><tr>'
   +COLS.map((c,i)=>'<th id="lv-h'+i+'" data-i="'+i+'">'+c[0]+'</th>').join('')
@@ -186,8 +195,10 @@ function view(){
   if(!cur)return;
   const toks=$('lv-q').value.toLowerCase().split(/\\s+/).filter(Boolean);
   const sev=$('lv-sev').value,reb=$('lv-reb').value,typ=$('lv-typ').value;
+  const fq=$('lv-fs').value.trim().toLowerCase();
   let rs=cur.rows.filter(r=>{
-    if(toks.length){const s=(r.n+' '+r.k+' '+r.a+' '+r.f.join(' ')+' '+r.x).toLowerCase();if(!toks.every(t=>s.includes(t)))return false}
+    if(toks.length){const s=(r.n+' '+r.k+' '+r.a+' '+r.f.join(' ')+' '+r.fs.join(' ')+' '+r.x).toLowerCase();if(!toks.every(t=>s.includes(t)))return false}
+    if(fq&&!r.fs.some(p=>fsName(p).toLowerCase().includes(fq)))return false;
     if(sev&&!sev.split(',').includes(r.s))return false;
     if(reb&&r.r!==reb)return false;
     if(typ&&r.t!==typ)return false;
@@ -208,6 +219,7 @@ function view(){
     const dl=ok(r.d)?'<a href="'+esc(r.d)+'" target="_blank" rel="noopener">다운로드</a>':esc(r.d&&r.d!=='null'?r.d:'');
     const sv=r.s?'<span class="tag t-'+r.s+'">'+r.c.toFixed(1)+' '+r.s+'</span>':'';
     return '<tr><td>'+esc(d)+'</td><td>'+esc(r.t)+'</td><td>'+apar+'</td><td>'+sv+'</td><td style="white-space:normal;min-width:260px">'+esc(r.a)
+      +'</td><td style="white-space:normal;word-break:break-all;min-width:200px">'+r.fs.map(esc).join('<br>')
       +'</td><td style="white-space:normal;word-break:break-all;min-width:240px">'+r.f.map(esc).join('<br>')+'</td><td>'+esc(r.r)+'</td><td>'+esc(r.x)+'</td><td>'+dl+'</td></tr>';
   }).join(''):'<tr><td colspan="'+COLS.length+'" style="color:#57606a">조건에 맞는 APAR가 없습니다</td></tr>';
   $('lv-ta').value=fx.join('\\n');
@@ -216,7 +228,10 @@ function view(){
 function pick(){
   const v=inp.value.trim();
   if(lvSet.has(v)){
-    cur={l:v,rows:D.filter(r=>hit(r,v)).sort((a,b)=>b.i.localeCompare(a.i))};
+    const rows=D.filter(r=>hit(r,v)).map(r=>Object.assign({},r,{fs:fsFor(r,v)})).sort((a,b)=>b.i.localeCompare(a.i));
+    cur={l:v,rows:rows};
+    $('lv-fs').value='';
+    $('lv-fsl').innerHTML=Array.from(new Set(rows.flatMap(r=>r.fs.map(fsName)))).sort().map(n=>'<option value="'+esc(n)+'">').join('');
     ctl.style.display='contents';out.style.display='';view();return;
   }
   cur=null;ctl.style.display='none';out.style.display='none';
@@ -226,7 +241,7 @@ function pick(){
 }
 inp.addEventListener('input',pick);
 inp.addEventListener('change',pick);
-['lv-q','lv-sev','lv-reb','lv-typ'].forEach(id=>{const e=$(id);e.addEventListener('input',view);e.addEventListener('change',view)});
+['lv-q','lv-fs','lv-sev','lv-reb','lv-typ'].forEach(id=>{const e=$(id);e.addEventListener('input',view);e.addEventListener('change',view)});
 out.addEventListener('click',e=>{
   const th=e.target.closest('th[data-i]');
   if(!th)return;
@@ -389,7 +404,7 @@ def _level_data(rows):
         score = cvss_max(r)
         out.append({"v": vers, "i": r.get("issued", ""), "t": r.get("type", ""), "n": r.get("aparNo", ""),
                     "a": r.get("apAbstract", ""), "k": " ".join(r.get("aparNoSet") or []),
-                    "f": r.get("ifixes") or [], "r": r.get("reboot", ""),
+                    "f": r.get("ifixes") or [], "p": r.get("filesets") or [], "r": r.get("reboot", ""),
                     "x": r.get("fixedIn", ""), "b": r.get("bulletinUrl"), "d": r.get("downloadUrl"),
                     "c": score, "s": severity(score)})
     return out
@@ -504,7 +519,9 @@ def render(base_dir, cfg, state, history):
             "<input id='lv-in' list='lv-list' autocomplete='off' placeholder='AIX 버전 입력 또는 선택 (예: 7300-02-01)'>"
             "<datalist id='lv-list'></datalist>"
             "<span id='lv-ctl' style='display:none'>"
-            "<input id='lv-q' placeholder='검색 (APAR, CVE, 요약, efix 파일명 - 공백으로 여러 단어)'>"
+            "<input id='lv-q' placeholder='검색 (APAR, CVE, 요약, efix, 파일셋 - 공백으로 여러 단어)'>"
+            "<input id='lv-fs' list='lv-fsl' autocomplete='off' placeholder='파일셋 (예: bos.net.tcp.client)'>"
+            "<datalist id='lv-fsl'></datalist>"
             "<select id='lv-sev'><option value=''>심각도: 전체</option>"
             "<option value='critical'>Critical (9.0+)</option><option value='critical,high'>High 이상 (7.0+)</option>"
             "<option value='critical,high,medium'>Medium 이상 (4.0+)</option></select>"
@@ -516,7 +533,10 @@ def render(base_dir, cfg, state, history):
             "<div class='empty' style='font-size:12px'>선택한 버전이 영향 대상(versions)에 포함된 APAR의 efix를 모아 보여줍니다. "
             "열 제목을 클릭하면 정렬됩니다. fixedIn 이상으로 업그레이드하면 해당 efix는 필요 없습니다. "
             "TL 단위(예: 7200-05)로만 표기된 APAR는 fixedIn이 조회 버전 이하일 때 제외됩니다. "
-            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(APAR 탭의 filesets 확인).</div>"
+            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(APAR 탭의 filesets 확인). "
+            "파일셋 열은 영향받는 파일셋과 버전 범위입니다. 파일셋 버전 앞 3자리는 TL과 대응하므로(7.3.2.x = 7300-02) "
+            "조회 버전의 TL에 해당하는 것만 표시합니다. 4번째 자리는 SP 번호와 일정하게 대응하지 않아 범위는 참고용이며, "
+            "설치된 파일셋 버전(lslpp -L)이 범위 밖이면 해당 APAR는 필요 없을 수 있습니다.</div>"
             "<div id='lv-out'></div></section>")
 
     html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
