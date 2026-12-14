@@ -237,79 +237,6 @@ out.addEventListener('click',e=>{
 })();
 """
 
-# 파일셋별 fix 조회. OpenSSL/OpenSSH/BIND 같은 번들 소프트웨어를 포함해 파일셋이 있는 모든 AIX APAR 를 대상으로 합니다.
-# 입력한 파일셋 이름(부분 일치, 쉼표/공백으로 여러 개는 OR)이 영향 파일셋에 포함된 APAR 와 해당 파일셋의 영향 버전 범위를 보여줍니다.
-FILESET_JS = """
-(function(){
-const D=__DATA__;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ok=u=>typeof u==='string'&&/^(https?|ftp):\\/\\//.test(u);
-const $=id=>document.getElementById(id);
-const inp=$('fs-in');
-if(!inp)return;
-const nm=p=>p.split(':')[0];
-const names=Array.from(new Set(D.flatMap(r=>r.p.map(nm)))).sort();
-$('fs-list').innerHTML=names.map(n=>'<option value="'+esc(n)+'">').join('');
-// 'See Bulletin' 처럼 파일명이 아닌 안내 문구는 한 줄로 합쳐 보여줍니다.
-const fxOf=r=>r.f.length&&r.f.every(x=>x.indexOf('.')>=0)?r.f:(r.f.length?[r.f.join(' ')]:[]);
-const COLS=[['발행일',r=>r.i],['구분',r=>r.t],['APAR / CVE',r=>r.n],['심각도',r=>r.c],['요약',r=>r.a],
-  ['영향 파일셋 (버전 범위)',r=>r.m.join(' ')],['fixedIn / efix',r=>r.x+' '+r.f.join(' ')],['재부팅',r=>r.r],
-  ['권고문',r=>ok(r.b)?'1':''],['다운로드',r=>ok(r.d)?'1':'']];
-const out=$('fs-out'),sum=$('fs-sum');
-out.innerHTML='<div style="overflow:auto;max-height:520px"><table><thead><tr>'
-  +COLS.map((c,i)=>'<th id="fs-h'+i+'" data-i="'+i+'">'+c[0]+'</th>').join('')
-  +'</tr></thead><tbody id="fs-tb"></tbody></table></div>';
-out.style.display='none';
-let sk=0,sd='desc';
-const empty=v=>v===''||v==null||v==='null';
-function view(){
-  const qs=inp.value.toLowerCase().split(/[\\s,]+/).filter(Boolean);
-  if(!qs.length){out.style.display='none';sum.textContent='';return}
-  const toks=$('fs-q').value.toLowerCase().split(/\\s+/).filter(Boolean);
-  const sev=$('fs-sev').value,typ=$('fs-typ').value;
-  let rs=[];
-  D.forEach(r=>{
-    const m=r.p.filter(p=>{const n=nm(p).toLowerCase();return qs.some(q=>n.includes(q))});
-    if(!m.length)return;
-    if(toks.length){const s=(r.n+' '+r.k+' '+r.a+' '+r.x+' '+r.f.join(' ')).toLowerCase();if(!toks.every(t=>s.includes(t)))return}
-    if(sev&&!sev.split(',').includes(r.s))return;
-    if(typ&&r.t!==typ)return;
-    rs.push(Object.assign({},r,{m:m}));
-  });
-  const f=COLS[sk][1],mul=sd==='asc'?1:-1;
-  rs.sort((a,b)=>{
-    const x=f(a),y=f(b),ex=empty(x),ey=empty(y);
-    if(ex||ey)return ex&&ey?0:ex?1:-1;
-    const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
-    return mul*c;
-  });
-  const fsn=new Set(rs.flatMap(r=>r.m.map(nm)));
-  sum.textContent='APAR '+rs.length+'건 · 파일셋 '+fsn.size+'개';
-  out.style.display='';
-  $('fs-tb').innerHTML=rs.length?rs.map(r=>{
-    const d=r.i.length===8?r.i.slice(0,4)+'-'+r.i.slice(4,6)+'-'+r.i.slice(6):r.i;
-    const bu=ok(r.b)?'<a href="'+esc(r.b)+'" target="_blank" rel="noopener">보기</a>':'';
-    const dl=ok(r.d)?'<a href="'+esc(r.d)+'" target="_blank" rel="noopener">다운로드</a>':esc(r.d&&r.d!=='null'?r.d:'');
-    const sv=r.s?'<span class="tag t-'+r.s+'">'+r.c.toFixed(1)+' '+r.s+'</span>':'';
-    const fx=(r.x?'<b>'+esc(r.x)+'</b><br>':'')+fxOf(r).map(esc).join('<br>');
-    return '<tr><td>'+esc(d)+'</td><td>'+esc(r.t)+'</td><td>'+esc(r.n)+'</td><td>'+sv+'</td><td style="white-space:normal;min-width:260px">'+esc(r.a)
-      +'</td><td style="white-space:normal;word-break:break-all;min-width:220px">'+r.m.map(esc).join('<br>')
-      +'</td><td style="white-space:normal;word-break:break-all;min-width:200px">'+fx+'</td><td>'+esc(r.r)+'</td><td>'+bu+'</td><td>'+dl+'</td></tr>';
-  }).join(''):'<tr><td colspan="'+COLS.length+'" style="color:#57606a">조건에 맞는 APAR가 없습니다</td></tr>';
-  COLS.forEach((c,i)=>{const h=$('fs-h'+i);if(i===sk)h.setAttribute('data-d',sd);else h.removeAttribute('data-d')});
-}
-['fs-in','fs-q','fs-sev','fs-typ'].forEach(id=>{const e=$(id);e.addEventListener('input',view);e.addEventListener('change',view)});
-out.addEventListener('click',e=>{
-  const th=e.target.closest('th[data-i]');
-  if(!th)return;
-  const i=+th.dataset.i;
-  if(i===sk)sd=sd==='asc'?'desc':'asc';else{sk=i;sd='asc'}
-  view();
-});
-})();
-"""
-
-
 # "CVE-2025-1:6.8" 형태가 기본이지만 "CVE-2015-8241:" + "5.9" 로 쪼개진 값도 있어 점수만 뽑습니다.
 _SCORE = re.compile(r"^(?:.*:)?(\d+(?:\.\d+)?)$")
 
@@ -468,20 +395,6 @@ def _level_data(rows):
     return out
 
 
-def _fileset_data(rows):
-    """파일셋 정보가 있는 AIX APAR 를 파일셋별 fix 조회용 최소 필드로 변환합니다."""
-    out = []
-    for r in rows:
-        if r.get("product") != "aix" or not r.get("filesets"):
-            continue
-        score = cvss_max(r)
-        out.append({"p": r["filesets"], "i": r.get("issued", ""), "t": r.get("type", ""), "n": r.get("aparNo", ""),
-                    "a": r.get("apAbstract", ""), "k": " ".join(r.get("aparNoSet") or []),
-                    "f": r.get("ifixes") or [], "r": r.get("reboot", ""), "x": r.get("fixedIn", ""),
-                    "b": r.get("bulletinUrl"), "d": r.get("downloadUrl"), "c": score, "s": severity(score)})
-    return out
-
-
 def _load(path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -583,10 +496,8 @@ def render(base_dir, cfg, state, history):
 
     level_section = level_script = ""
     if "apar" in data:
-        fs_json = json.dumps(_fileset_data(data["apar"]), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        level_script += f"<script>{FILESET_JS.replace('__DATA__', fs_json)}</script>"
         level_json = json.dumps(_level_data(data["apar"]), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        level_script += f"<script>{LEVEL_JS.replace('__DATA__', level_json)}</script>"
+        level_script = f"<script>{LEVEL_JS.replace('__DATA__', level_json)}</script>"
         level_section = (
             "<section><h2>AIX 버전별 설치 필요 efix (AIX TL-SP)</h2>"
             "<div class='bar'>"
@@ -605,24 +516,8 @@ def render(base_dir, cfg, state, history):
             "<div class='empty' style='font-size:12px'>선택한 버전이 영향 대상(versions)에 포함된 APAR의 efix를 모아 보여줍니다. "
             "열 제목을 클릭하면 정렬됩니다. fixedIn 이상으로 업그레이드하면 해당 efix는 필요 없습니다. "
             "TL 단위(예: 7200-05)로만 표기된 APAR는 fixedIn이 조회 버전 이하일 때 제외됩니다. "
-            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(아래 '파일셋별 fix 조회'에서 파일셋 이름으로 조회).</div>"
-            "<div id='lv-out'></div></section>"
-            "<section><h2>파일셋별 fix 조회 (OpenSSL · OpenSSH · BIND 등)</h2>"
-            "<div class='bar'>"
-            "<input id='fs-in' list='fs-list' autocomplete='off' placeholder='파일셋 이름 (예: openssl, openssh, bind - 쉼표로 여러 개)'>"
-            "<datalist id='fs-list'></datalist>"
-            "<input id='fs-q' placeholder='추가 검색 (APAR, CVE, 요약)'>"
-            "<select id='fs-sev'><option value=''>심각도: 전체</option>"
-            "<option value='critical'>Critical (9.0+)</option><option value='critical,high'>High 이상 (7.0+)</option>"
-            "<option value='critical,high,medium'>Medium 이상 (4.0+)</option></select>"
-            "<select id='fs-typ'><option value=''>구분: 전체</option>"
-            "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select>"
-            "<span class='cnt' id='fs-sum'></span></div>"
-            "<div class='empty' style='font-size:12px'>입력한 이름이 영향 파일셋에 포함된 APAR를 발행일 순으로 보여줍니다(부분 일치). "
-            "영향 파일셋 열에는 입력과 일치하는 파일셋의 영향 버전 범위만 표시합니다. "
-            "설치된 파일셋 버전이 범위에 속하면 해당 fix가 필요합니다. fixedIn이 'See Bulletin'인 건은 권고문과 다운로드 링크를 확인하세요. "
-            "열 제목을 클릭하면 정렬됩니다.</div>"
-            "<div id='fs-out'></div></section>")
+            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(APAR 탭의 filesets 확인).</div>"
+            "<div id='lv-out'></div></section>")
 
     html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <title>IBM FLRT Monitor</title><style>{CSS}</style></head><body>
