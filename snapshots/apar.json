@@ -13010,6 +13010,39 @@
   ],
   "reboot": "no"
  },
+ "aix|sec|CVE-2026-129891|20261214|Perl|Multiple Perl vulnerabilities impact AIX.": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Perl"
+  ],
+  "apAbstract": "Multiple Perl vulnerabilities impact AIX.",
+  "aparNo": "CVE-2026-129891",
+  "aparNoSet": [
+   "CVE-2026-129891",
+   "CVE-2026-129892"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "See",
+   "Bulletin"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/perl_advisory17.asc",
+  "filesets": [
+   "perl.rte:5.28.0.0-5.28.1.15",
+   "perl.rte:5.34.0.0-5.34.1.15",
+   "perl.rte:5.38.0.0-5.38.2.10"
+  ],
+  "issued": "20261214",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/perl_fix17.tar",
+  "cvss": [
+   "CVE-2026-129891:7.5",
+   "CVE-2026-129892:9.8"
+  ],
+  "reboot": "no"
+ },
  "aix|sec|CVE-2026-13221|20260928|Perl|Multiple perl vulnerabilities impact AIX.": {
   "type": "sec",
   "product": "aix",
