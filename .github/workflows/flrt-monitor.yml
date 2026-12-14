@@ -67,21 +67,25 @@ jobs:
           fi
 
       # 변경이 감지되어 알림 파일이 생겼다면 Issue 를 만듭니다. GitHub 이 구독자에게 메일/앱 푸시를 보냅니다.
+      # 봇이 만든 Issue 는 Watch 하지 않은 사람에게 알림이 가지 않으므로, 소유자를 담당자로 지정하고 멘션합니다.
       # 커밋/푸시 이후에 실행하므로, 푸시가 실패하면 Issue 없이 다음 실행에서 같은 변경을 다시 감지합니다.
       - name: Create issue on change
         env:
           GH_TOKEN: ${{ github.token }}
           ALERT_FILE: ${{ runner.temp }}/flrt_alert.txt
+          NOTIFY_USER: ${{ github.repository_owner }}
         run: |
           if [ -s "$ALERT_FILE" ]; then
             {
+              echo "@${NOTIFY_USER}"
+              echo
               echo '```'
               cat "$ALERT_FILE"
               echo '```'
               echo
               echo "실행: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             } > "$RUNNER_TEMP/issue_body.md"
-            gh issue create --title "FLRT 변경 감지 ($(date '+%Y-%m-%d %H:%M'))" --body-file "$RUNNER_TEMP/issue_body.md"
+            gh issue create --title "FLRT 변경 감지 ($(date '+%Y-%m-%d %H:%M'))" --body-file "$RUNNER_TEMP/issue_body.md" --assignee "$NOTIFY_USER"
           else
             echo "변경 알림 없음 - Issue 생략"
           fi
