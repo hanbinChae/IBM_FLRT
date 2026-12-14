@@ -1,1 +1,233 @@
-[]
+[
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OB1110_166",
+  "detail": "{\"input\": \"OB1110_166\", \"mtm\": \"9856-42H,9856-22H,9824-42A,9824-22A\", \"upgrade\": \"OB1120_215\", \"ga\": \"2026.12.09\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"119\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OB1120_196",
+  "detail": "{\"input\": \"OB1120_196\", \"mtm\": \"9856-42H,9856-22H,9824-42A,9824-22A,9242-21T,9242-21B\", \"update\": \"OB1120_215\", \"ga\": \"2026.12.03\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"183\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OF1110_166",
+  "detail": "{\"input\": \"OF1110_166\", \"mtm\": \"9043-MRU\", \"upgrade\": \"OF1120_215\", \"ga\": \"2026.12.09\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"119\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OF1120_196",
+  "detail": "{\"input\": \"OF1120_196\", \"mtm\": \"9043-MRU\", \"update\": \"OF1120_215\", \"ga\": \"2026.12.03\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"183\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OK1110_141",
+  "detail": "{\"input\": \"OK1110_141\", \"mtm\": \"9080-HEU\", \"upgrade\": \"OK1120_191\", \"ga\": \"2026.12.09\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"066\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "added",
+  "key": "OK1120_172",
+  "detail": "{\"input\": \"OK1120_172\", \"mtm\": \"9080-HEU\", \"update\": \"OK1120_191\", \"ga\": \"2026.12.03\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"159\"}"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_082",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_088",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_090",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_107",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_116",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_119",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_130",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_145",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_155",
+  "detail": "update: 'OB1110_160' -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OB1110_160",
+  "detail": "update: None -> 'OB1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_082",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_088",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_107",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_116",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_119",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_130",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_145",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_155",
+  "detail": "update: 'OF1110_160' -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OF1110_160",
+  "detail": "update: None -> 'OF1110_166'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_066",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_069",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_091",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_100",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_113",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_125",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_134",
+  "detail": "update: 'OK1110_138' -> 'OK1110_141'"
+ },
+ {
+  "time": "2026-12-14T10:55:17",
+  "product": "fw",
+  "type": "changed",
+  "key": "OK1110_138",
+  "detail": "update: None -> 'OK1110_141'"
+ }
+]
