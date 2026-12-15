@@ -12770,7 +12770,7 @@
   "issued": "20261210",
   "updated": "null",
   "siblings": [],
-  "downloadUrl": "https://www.ibm.com/support/fixcentral/swg/doIdentifyFixes?query.parent=ibm~WebSphere&query.product=ibm~IBM%20SDKs%20for%20Java%20Technology~Java%20Standard%20Edition%20(Java%20SE)&query.release=8.0.8.75&query.platform=AIX%2064-bit,%20pSeries",
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/java_dec2026_fix.tar",
   "cvss": [
    "CVE-2026-101516:6.5",
    "CVE-2026-114820:9.1",

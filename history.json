@@ -236,5 +236,12 @@
   "type": "added",
   "key": "CVE-2026-129891 [aix/sec] 20261214",
   "detail": "Multiple Perl vulnerabilities impact AIX. | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-15T22:56:21",
+  "product": "apar",
+  "type": "changed",
+  "key": "CVE-2026-101516 [aix/sec] 20261210",
+  "detail": "downloadUrl: 'https://www.ibm.com/support/fixcentral/swg/doIdentifyFixes?query.parent=ibm~... -> 'https://aix.software.ibm.com/aix/efixes/security/java_dec2026_fix.tar'"
  }
 ]
