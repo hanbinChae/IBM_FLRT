@@ -44212,7 +44212,7 @@
   ],
   "reboot": "no"
  },
- "aix|sec|IJ60796|20261130|7200-05-00,7200-05-01,7200-05-02,7200-05-03,7200-05-04,7200-05-05,7200-05-06,7200-05-07,7200-05-08,7200-05-09,7200-05-10,7200-05-11,7200-05-12,7200-05-13|Vulnerabilities in IBM AIX and PowerVM VIOS - OS": {
+ "aix|sec|IJ60796|20261130|7200-05-00,7200-05-01,7200-05-02,7200-05-03,7200-05-04,7200-05-05,7200-05-06,7200-05-07,7200-05-08,7200-05-09,7200-05-10,7200-05-11,7200-05-12,7200-05-13,7200-05-14|Vulnerabilities in IBM AIX and PowerVM VIOS - OS": {
   "type": "sec",
   "product": "aix",
   "versions": [
@@ -44229,7 +44229,8 @@
    "7200-05-10",
    "7200-05-11",
    "7200-05-12",
-   "7200-05-13"
+   "7200-05-13",
+   "7200-05-14"
   ],
   "apAbstract": "Vulnerabilities in IBM AIX and PowerVM VIOS - OS",
   "aparNo": "IJ60796",
@@ -44237,20 +44238,21 @@
    "CVE-2026-119639",
    "IJ60796"
   ],
-  "fixedIn": "7200-05-14",
+  "fixedIn": "7200-05-15",
   "ifixes": [
-   "IJ60796sdb.261109.epkg.Z"
+   "IJ60796sdd.261211.epkg.Z",
+   "IJ60796sde.noftp.261211.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
    "bos.net.tcp.ftp:7.2.5.0-7.2.5.202",
    "bos.rte.commands:7.2.5.0-7.2.5.202",
    "bos.rte.edit:7.2.5.0-7.2.5.202",
-   "bos.rte.shell:7.2.5.0-7.2.5.207",
-   "bos.rte:7.2.5.0-7.2.5.212"
+   "bos.rte.shell:7.2.5.0-7.2.5.208",
+   "bos.rte:7.2.5.0-7.2.5.213"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44277,7 +44279,8 @@
   ],
   "fixedIn": "See Bulletin",
   "ifixes": [
-   "IJ60797s5a.261109.epkg.Z"
+   "IJ60797s5a.261109.epkg.Z",
+   "IJ60797s5c.noftp.261211.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44287,7 +44290,7 @@
    "bos.rte.shell:7.3.2.0-7.3.2.3"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44314,7 +44317,8 @@
   ],
   "fixedIn": "See Bulletin",
   "ifixes": [
-   "IJ60797s5a.261109.epkg.Z"
+   "IJ60797s5a.261109.epkg.Z",
+   "IJ60797s5c.noftp.261211.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44324,7 +44328,7 @@
    "bos.rte.shell:7.3.2.0-7.3.2.3"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44349,7 +44353,8 @@
   ],
   "fixedIn": "See Bulletin",
   "ifixes": [
-   "IJ60799s3a.261109.epkg.Z"
+   "IJ60799s3a.261109.epkg.Z",
+   "IJ60799s3c.noftp.261208.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44359,7 +44364,7 @@
    "bos.rte.shell:7.3.3.0-7.3.3.3"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44384,7 +44389,8 @@
   ],
   "fixedIn": "See Bulletin",
   "ifixes": [
-   "IJ60799s3a.261109.epkg.Z"
+   "IJ60799s3a.261109.epkg.Z",
+   "IJ60799s3c.noftp.261208.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44394,7 +44400,7 @@
    "bos.rte.shell:7.3.3.0-7.3.3.3"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44449,7 +44455,8 @@
   ],
   "fixedIn": "4.1.2.30",
   "ifixes": [
-   "IJ60818s2a.261109.epkg.Z"
+   "IJ60818s2a.261109.epkg.Z",
+   "IJ60818s2c.noftp.261208.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44459,7 +44466,7 @@
    "bos.rte.shell:7.3.4.0-7.3.4.1"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [
@@ -44483,7 +44490,8 @@
   ],
   "fixedIn": "7300-04-03",
   "ifixes": [
-   "IJ60818s2a.261109.epkg.Z"
+   "IJ60818s2a.261109.epkg.Z",
+   "IJ60818s2c.noftp.261208.epkg.Z"
   ],
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.asc",
   "filesets": [
@@ -44493,7 +44501,7 @@
    "bos.rte.shell:7.3.4.0-7.3.4.1"
   ],
   "issued": "20261130",
-  "updated": "20261201",
+  "updated": "20261216",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/aix_vios_advisory2.tar",
   "cvss": [

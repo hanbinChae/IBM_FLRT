@@ -243,5 +243,61 @@
   "type": "changed",
   "key": "CVE-2026-101516 [aix/sec] 20261210",
   "detail": "downloadUrl: 'https://www.ibm.com/support/fixcentral/swg/doIdentifyFixes?query.parent=ibm~... -> 'https://aix.software.ibm.com/aix/efixes/security/java_dec2026_fix.tar'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "added",
+  "key": "IJ60796 [aix/sec] 20261130",
+  "detail": "Vulnerabilities in IBM AIX and PowerVM VIOS - OS | fixedIn=7200-05-15 | reboot=no | CVSS max=4.4"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "removed",
+  "key": "IJ60796 [aix/sec] 20261130",
+  "detail": "Vulnerabilities in IBM AIX and PowerVM VIOS - OS | fixedIn=7200-05-14 | reboot=no | CVSS max=4.4"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60797 [vios/sec] 20261130",
+  "detail": "ifixes: ['IJ60797s5a.261109.epkg.Z'] -> ['IJ60797s5a.261109.epkg.Z', 'IJ60797s5c.noftp.261211.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60797 [aix/sec] 20261130",
+  "detail": "ifixes: ['IJ60797s5a.261109.epkg.Z'] -> ['IJ60797s5a.261109.epkg.Z', 'IJ60797s5c.noftp.261211.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60799 [vios/sec] 20261130",
+  "detail": "ifixes: ['IJ60799s3a.261109.epkg.Z'] -> ['IJ60799s3a.261109.epkg.Z', 'IJ60799s3c.noftp.261208.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60799 [aix/sec] 20261130",
+  "detail": "ifixes: ['IJ60799s3a.261109.epkg.Z'] -> ['IJ60799s3a.261109.epkg.Z', 'IJ60799s3c.noftp.261208.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60818 [vios/sec] 20261130",
+  "detail": "ifixes: ['IJ60818s2a.261109.epkg.Z'] -> ['IJ60818s2a.261109.epkg.Z', 'IJ60818s2c.noftp.261208.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T03:56:43",
+  "product": "apar",
+  "type": "changed",
+  "key": "IJ60818 [aix/sec] 20261130",
+  "detail": "ifixes: ['IJ60818s2a.261109.epkg.Z'] -> ['IJ60818s2a.261109.epkg.Z', 'IJ60818s2c.noftp.261208.epkg.Z'], updated: '20261201' -> '20261216'"
  }
 ]
