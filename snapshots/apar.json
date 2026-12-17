@@ -325,6 +325,294 @@
   ],
   "reboot": "no"
  },
+ "aix|sec|120666ma|20251210|Openssl|AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "301610mb",
+   "301610mc",
+   "301610sa",
+   "54874sb",
+   "84782ma",
+   "CVE-2025-9230",
+   "CVE-2025-9232"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "301610sa.251106.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory45.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.16.1000"
+  ],
+  "issued": "20251210",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix45.tar",
+  "cvss": [
+   "CVE-2025-9230:7.5",
+   "CVE-2025-9232:5.9"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20260309|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "301610mb",
+   "301610mc",
+   "54874sb",
+   "84782ma",
+   "CVE-2025-15467",
+   "CVE-2025-68160",
+   "CVE-2025-69418",
+   "CVE-2025-69419",
+   "CVE-2025-69420",
+   "CVE-2025-69421",
+   "CVE-2026-22795",
+   "CVE-2026-22796"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "301610mb.260216.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory46.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.16.1000"
+  ],
+  "issued": "20260309",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix46.tar",
+  "cvss": [
+   "CVE-2025-15467:9.8",
+   "CVE-2025-68160:4.7",
+   "CVE-2025-69418:4",
+   "CVE-2025-69419:7.4",
+   "CVE-2025-69420:7.5",
+   "CVE-2025-69421:7.5",
+   "CVE-2026-22795:5.5",
+   "CVE-2026-22796:5.3"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20260504|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "301610mc",
+   "54874sb",
+   "84782ma",
+   "CVE-2026-28387",
+   "CVE-2026-28388",
+   "CVE-2026-28389",
+   "CVE-2026-28390",
+   "CVE-2026-31789",
+   "CVE-2026-31790"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "301610mc.260424.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory47.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.16.1000"
+  ],
+  "issued": "20260504",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix47.tar",
+  "cvss": [
+   "CVE-2026-28387:8.1",
+   "CVE-2026-28388:7.5",
+   "CVE-2026-28389:7.5",
+   "CVE-2026-28390:7.5",
+   "CVE-2026-31789:9.8",
+   "CVE-2026-31790:7.5"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20260721|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "54874sb",
+   "84782ma",
+   "CVE-2026-34180",
+   "CVE-2026-34182",
+   "CVE-2026-42766",
+   "CVE-2026-42767",
+   "CVE-2026-42770",
+   "CVE-2026-45445",
+   "CVE-2026-45446",
+   "CVE-2026-45447",
+   "CVE-2026-7383",
+   "CVE-2026-9076"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "openssl-3.0.21.1000.tar.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory48.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.16.1000"
+  ],
+  "issued": "20260721",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://www-01.ibm.com/marketing/iwm/iwm/web/pickUrxNew.do?source=aixbp&S_PKG=openssl",
+  "cvss": [
+   "CVE-2026-34180:7.5",
+   "CVE-2026-34182:9.1",
+   "CVE-2026-42766:5.9",
+   "CVE-2026-42767:5.9",
+   "CVE-2026-42770:3.7",
+   "CVE-2026-45445:7.5",
+   "CVE-2026-45446:4.8",
+   "CVE-2026-45447:8.8",
+   "CVE-2026-7383:8.1",
+   "CVE-2026-9076:7.5"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20260930|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "54874sb",
+   "84782ma",
+   "CVE-2026-54874",
+   "CVE-2026-63072",
+   "CVE-2026-63074",
+   "CVE-2026-63076",
+   "CVE-2026-75803"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "54874sb.261009.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory49.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.21.1000"
+  ],
+  "issued": "20260930",
+  "updated": "20261009",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix49.tar",
+  "cvss": [
+   "CVE-2026-54874:7.5",
+   "CVE-2026-63072:7.5",
+   "CVE-2026-63074:5.9",
+   "CVE-2026-63076:7.5",
+   "CVE-2026-75803:9.1"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20261027|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "84782ma",
+   "CVE-2026-35189",
+   "CVE-2026-54872",
+   "CVE-2026-75805",
+   "CVE-2026-75806",
+   "CVE-2026-77696",
+   "CVE-2026-84782"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "84782ma.261015.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory50.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.21.1000"
+  ],
+  "issued": "20261027",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix50.tar",
+  "cvss": [
+   "CVE-2026-35189:5.3",
+   "CVE-2026-54872:3.7",
+   "CVE-2026-75805:5.3",
+   "CVE-2026-75806:5.3",
+   "CVE-2026-77696:3.7",
+   "CVE-2026-84782:8.2"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|120666ma|20261216|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Openssl"
+  ],
+  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
+  "aparNo": "120666ma",
+  "aparNoSet": [
+   "120666ma",
+   "CVE-2026-107493",
+   "CVE-2026-107496",
+   "CVE-2026-120666",
+   "CVE-2026-84786"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "120666ma.261210.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory51.asc",
+  "filesets": [
+   "openssl.base:3.0.0.0-3.0.21.1000"
+  ],
+  "issued": "20261216",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix51.tar",
+  "cvss": [
+   "CVE-2026-107493:7.7",
+   "CVE-2026-107496:7.5",
+   "CVE-2026-120666:6.5",
+   "CVE-2026-84786:7.5"
+  ],
+  "reboot": "no"
+ },
  "aix|sec|18924mc|20230526|cURL|AIX is vulnerable to security restrictions bypass due to curl": {
   "type": "sec",
   "product": "aix",
@@ -979,253 +1267,6 @@
    "CVE-2023-48795:5.9",
    "CVE-2023-51384:4.4",
    "CVE-2023-51385:9.8"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20251210|Openssl|AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "301610mb",
-   "301610mc",
-   "301610sa",
-   "54874sb",
-   "84782ma",
-   "CVE-2025-9230",
-   "CVE-2025-9232"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "301610sa.251106.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory45.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.16.1000"
-  ],
-  "issued": "20251210",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix45.tar",
-  "cvss": [
-   "CVE-2025-9230:7.5",
-   "CVE-2025-9232:5.9"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20260309|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "301610mb",
-   "301610mc",
-   "54874sb",
-   "84782ma",
-   "CVE-2025-15467",
-   "CVE-2025-68160",
-   "CVE-2025-69418",
-   "CVE-2025-69419",
-   "CVE-2025-69420",
-   "CVE-2025-69421",
-   "CVE-2026-22795",
-   "CVE-2026-22796"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "301610mb.260216.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory46.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.16.1000"
-  ],
-  "issued": "20260309",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix46.tar",
-  "cvss": [
-   "CVE-2025-15467:9.8",
-   "CVE-2025-68160:4.7",
-   "CVE-2025-69418:4",
-   "CVE-2025-69419:7.4",
-   "CVE-2025-69420:7.5",
-   "CVE-2025-69421:7.5",
-   "CVE-2026-22795:5.5",
-   "CVE-2026-22796:5.3"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20260504|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "301610mc",
-   "54874sb",
-   "84782ma",
-   "CVE-2026-28387",
-   "CVE-2026-28388",
-   "CVE-2026-28389",
-   "CVE-2026-28390",
-   "CVE-2026-31789",
-   "CVE-2026-31790"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "301610mc.260424.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory47.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.16.1000"
-  ],
-  "issued": "20260504",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix47.tar",
-  "cvss": [
-   "CVE-2026-28387:8.1",
-   "CVE-2026-28388:7.5",
-   "CVE-2026-28389:7.5",
-   "CVE-2026-28390:7.5",
-   "CVE-2026-31789:9.8",
-   "CVE-2026-31790:7.5"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20260721|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "54874sb",
-   "84782ma",
-   "CVE-2026-34180",
-   "CVE-2026-34182",
-   "CVE-2026-42766",
-   "CVE-2026-42767",
-   "CVE-2026-42770",
-   "CVE-2026-45445",
-   "CVE-2026-45446",
-   "CVE-2026-45447",
-   "CVE-2026-7383",
-   "CVE-2026-9076"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "openssl-3.0.21.1000.tar.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory48.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.16.1000"
-  ],
-  "issued": "20260721",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://www-01.ibm.com/marketing/iwm/iwm/web/pickUrxNew.do?source=aixbp&S_PKG=openssl",
-  "cvss": [
-   "CVE-2026-34180:7.5",
-   "CVE-2026-34182:9.1",
-   "CVE-2026-42766:5.9",
-   "CVE-2026-42767:5.9",
-   "CVE-2026-42770:3.7",
-   "CVE-2026-45445:7.5",
-   "CVE-2026-45446:4.8",
-   "CVE-2026-45447:8.8",
-   "CVE-2026-7383:8.1",
-   "CVE-2026-9076:7.5"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20260930|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "54874sb",
-   "84782ma",
-   "CVE-2026-54874",
-   "CVE-2026-63072",
-   "CVE-2026-63074",
-   "CVE-2026-63076",
-   "CVE-2026-75803"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "54874sb.261009.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory49.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.21.1000"
-  ],
-  "issued": "20260930",
-  "updated": "20261009",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix49.tar",
-  "cvss": [
-   "CVE-2026-54874:7.5",
-   "CVE-2026-63072:7.5",
-   "CVE-2026-63074:5.9",
-   "CVE-2026-63076:7.5",
-   "CVE-2026-75803:9.1"
-  ],
-  "reboot": "no"
- },
- "aix|sec|84782ma|20261027|Openssl|Multiple vulnerabilities impact AIX due to OpenSSL": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "Openssl"
-  ],
-  "apAbstract": "Multiple vulnerabilities impact AIX due to OpenSSL",
-  "aparNo": "84782ma",
-  "aparNoSet": [
-   "84782ma",
-   "CVE-2026-35189",
-   "CVE-2026-54872",
-   "CVE-2026-75805",
-   "CVE-2026-75806",
-   "CVE-2026-77696",
-   "CVE-2026-84782"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "84782ma.261015.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory50.asc",
-  "filesets": [
-   "openssl.base:3.0.0.0-3.0.21.1000"
-  ],
-  "issued": "20261027",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_fix50.tar",
-  "cvss": [
-   "CVE-2026-35189:5.3",
-   "CVE-2026-54872:3.7",
-   "CVE-2026-75805:5.3",
-   "CVE-2026-75806:5.3",
-   "CVE-2026-77696:3.7",
-   "CVE-2026-84782:8.2"
   ],
   "reboot": "no"
  },

@@ -299,5 +299,96 @@
   "type": "changed",
   "key": "IJ60818 [aix/sec] 20261130",
   "detail": "ifixes: ['IJ60818s2a.261109.epkg.Z'] -> ['IJ60818s2a.261109.epkg.Z', 'IJ60818s2c.noftp.261208.epkg.Z'], updated: '20261201' -> '20261216'"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20251210",
+  "detail": "AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20260309",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20260504",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20260721",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.1"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20260930",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.1"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20261027",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=8.2"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "added",
+  "key": "120666ma [aix/sec] 20261216",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=7.7"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20251210",
+  "detail": "AIX is vulnerable to an out-of-bounds read (CVE-2025-9230 CVE-2025-9232) due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20260309",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20260504",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20260721",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.1"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20260930",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=9.1"
+ },
+ {
+  "time": "2026-12-17T17:27:11",
+  "product": "apar",
+  "type": "removed",
+  "key": "84782ma [aix/sec] 20261027",
+  "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=8.2"
  }
 ]
