@@ -390,5 +390,2196 @@
   "type": "removed",
   "key": "84782ma [aix/sec] 20261027",
   "detail": "Multiple vulnerabilities impact AIX due to OpenSSL | fixedIn=See Bulletin | reboot=no | CVSS max=8.2"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "MH1060_205",
+  "detail": "{\"input\": \"MH1060_205\", \"mtm\": \"9080-HEX\", \"ga\": \"2026.12.17\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"048\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "ML1060_216",
+  "detail": "{\"input\": \"ML1060_216\", \"mtm\": \"9786-42H,9786-22H,9105-42A,9105-41B,9105-22B,9105-22A,9028-21B\", \"ga\": \"2026.12.17\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"053\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "MM1060_216",
+  "detail": "{\"input\": \"MM1060_216\", \"mtm\": \"9043-MRX\", \"ga\": \"2026.12.17\", \"eosps\": \"\", \"nextPack\": \"\", \"disruptive\": \"053\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VH950_238",
+  "detail": "{\"input\": \"VH950_238\", \"mtm\": \"9080-M9S\", \"update\": \"VH950_251\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VH950_251",
+  "detail": "{\"input\": \"VH950_251\", \"mtm\": \"9080-M9S\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VL950_238",
+  "detail": "{\"input\": \"VL950_238\", \"mtm\": \"9223-42S,9223-22S,9009-42G,9009-41G,9009-22G\", \"update\": \"VL950_252\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VL950_252",
+  "detail": "{\"input\": \"VL950_252\", \"mtm\": \"9223-42S,9223-22S,9009-42G,9009-41G,9009-22G\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VM950_238",
+  "detail": "{\"input\": \"VM950_238\", \"mtm\": \"9040-MR9\", \"update\": \"VM950_251\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "added",
+  "key": "VM950_251",
+  "detail": "{\"input\": \"VM950_251\", \"mtm\": \"9040-MR9\", \"ga\": \"2026.12.17\", \"eosps\": \"2026.10.31\", \"nextPack\": \"\", \"disruptive\": \"045\"}"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1010_064",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1010_069",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1010_132",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1010_163",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1010_166",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_052",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_058",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_062",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_066",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_071",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_076",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_081",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_084",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1030_090",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_043",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_051",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_058",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_062",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_064",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_074",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_075",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_079",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_080",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_088",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_095",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_097",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_103",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_106",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1050_111",
+  "detail": "upgrade: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_048",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_065",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_069",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_076",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_100",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_102",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_113",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_120",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_132",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_148",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_153",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_158",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_161",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_167",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_170",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_171",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_180",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_184",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_189",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_192",
+  "detail": "update: 'MH1060_202' -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MH1060_202",
+  "detail": "update: None -> 'MH1060_205'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_079",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_085",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_089",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_097",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_102",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_106",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_112",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_118",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1020_120",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_026",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_030",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_045",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_058",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_060",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_065",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_075",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_082",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_089",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_091",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_093",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_094",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1030_099",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_052",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_059",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_070",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_075",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_078",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_080",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_087",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_088",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_089",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_093",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_094",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_101",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_113",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_115",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_122",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_123",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1050_132",
+  "detail": "upgrade: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_053",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_064",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_067",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_076",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_088",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_093",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_107",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_109",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_117",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_120",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_129",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_148",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_149",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_157",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_160",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_161",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_170",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_173",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_177",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_185",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_191",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_199",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_203",
+  "detail": "update: 'ML1060_213' -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "ML1060_213",
+  "detail": "update: None -> 'ML1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_079",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_085",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_089",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_097",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_102",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_106",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_112",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_118",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1020_120",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_026",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_030",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_045",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_058",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_060",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_065",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_075",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_082",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_089",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_091",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_093",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_094",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1030_099",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_052",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_059",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_070",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_075",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_078",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_080",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_087",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_088",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_089",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_093",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_094",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_101",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_113",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_115",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_122",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_123",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1050_132",
+  "detail": "upgrade: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_064",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_067",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_076",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_088",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_093",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_107",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_109",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_117",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_120",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_129",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_148",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_149",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_157",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_160",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_161",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_170",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_173",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_177",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_185",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_191",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_199",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_203",
+  "detail": "update: 'MM1060_213' -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "MM1060_213",
+  "detail": "update: None -> 'MM1060_216'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_057",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_075",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_078",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_080",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_089",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_101",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_112",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_118",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH920_123",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_035",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_048",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_068",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_093",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_101",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_116",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_134",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_139",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH930_145",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_027",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_034",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_041",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_050",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_061",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_071",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_074",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_084",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_087",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_093",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_095",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH940_098",
+  "detail": "upgrade: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_045",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_072",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_075",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_087",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_092",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_099",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_105",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_111",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_119",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_124",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_131",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_136",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_145",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_149",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_161",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_168",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_174",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_175",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_176",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_177",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_179",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_180",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_182",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_192",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_194",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_203",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_205",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_213",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_219",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_222",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_230",
+  "detail": "update: 'VH950_236' -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VH950_236",
+  "detail": "update: None -> 'VH950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL941_035",
+  "detail": "upgrade: 'VL950_236' -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL941_039",
+  "detail": "upgrade: 'VL950_236' -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL941_045",
+  "detail": "upgrade: 'VL950_236' -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL950_222",
+  "detail": "update: 'VL950_236' -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL950_230",
+  "detail": "update: 'VL950_236' -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VL950_236",
+  "detail": "update: None -> 'VL950_252'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_040",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_057",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_075",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_078",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_080",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_089",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_101",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_112",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_118",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM920_123",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_035",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_048",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_068",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_093",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_101",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_116",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_134",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_139",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM930_145",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_027",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_034",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_041",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_050",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_061",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_071",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_074",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_084",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_087",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_093",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_095",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM940_098",
+  "detail": "upgrade: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_045",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_072",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_075",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_087",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_092",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_099",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_105",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_111",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_119",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_124",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_131",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_136",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_145",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_149",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_161",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_168",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_174",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_175",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_176",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_179",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_182",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_192",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_194",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_203",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_205",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_213",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_219",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_222",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_230",
+  "detail": "update: 'VM950_236' -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-18T17:14:53",
+  "product": "fw",
+  "type": "changed",
+  "key": "VM950_236",
+  "detail": "update: None -> 'VM950_251'"
  }
 ]
