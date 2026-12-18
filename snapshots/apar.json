@@ -613,549 +613,6 @@
   ],
   "reboot": "no"
  },
- "aix|sec|18924mc|20230526|cURL|AIX is vulnerable to security restrictions bypass due to curl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to security restrictions bypass due to curl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "32221a",
-   "3784ma",
-   "46218ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2022-32221",
-   "curl7791a",
-   "curl7791mb",
-   "curl812sa"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "32221a.230524.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0"
-  ],
-  "issued": "20230526",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix.tar",
-  "cvss": [
-   "CVE-2022-32221:8.2"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20230629|cURL|Multiple vulnerabilities cURL libcurl affect AIX": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities cURL libcurl affect AIX",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "3784ma",
-   "46218ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2022-27782",
-   "CVE-2022-32206",
-   "CVE-2022-43551",
-   "CVE-2022-43552",
-   "CVE-2023-23916",
-   "CVE-2023-27533",
-   "CVE-2023-27534",
-   "CVE-2023-27535",
-   "CVE-2023-27536",
-   "CVE-2023-27537",
-   "CVE-2023-27538",
-   "curl7791a",
-   "curl7791mb",
-   "curl812sa"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "curl7791a.230622.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory2.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0"
-  ],
-  "issued": "20230629",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix2.tar",
-  "cvss": [
-   "CVE-2022-27782:9.8",
-   "CVE-2022-32206:4.3",
-   "CVE-2022-43551:7.5",
-   "CVE-2022-43552:5.9",
-   "CVE-2023-23916:7.5",
-   "CVE-2023-27533:8.2",
-   "CVE-2023-27534:7.5",
-   "CVE-2023-27535:5.9",
-   "CVE-2023-27536:5.9",
-   "CVE-2023-27537:7.5",
-   "CVE-2023-27538:4.0"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20231212|cURL|Multiple vulnerabilities in cURL libcurl affect AIX": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities in cURL libcurl affect AIX",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "3784ma",
-   "46218ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2023-38545",
-   "CVE-2023-38546",
-   "curl7791mb",
-   "curl812sa"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "curl7791mb.231120.epkg.Z",
-   "curl812sa.231120.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory3.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0"
-  ],
-  "issued": "20231212",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix3.tar",
-  "cvss": [
-   "CVE-2023-38545:8.1",
-   "CVE-2023-38546:3.7"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20240306|cURL|AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218)": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218)",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "3784ma",
-   "46218ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2023-46218"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "46218ma.240227.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory4.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0"
-  ],
-  "issued": "20240306",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix4.tar",
-  "cvss": [
-   "CVE-2023-46218:6.5"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20240620|cURL|AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853)": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853)",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "3784ma",
-   "7168mb",
-   "853sa",
-   "9086sa",
-   "CVE-2024-0853"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "853sa.240503.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory5.asc",
-  "filesets": [
-   "oss.lib.libcurl:8.5.0.0-8.5.0.0"
-  ],
-  "issued": "20240620",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix5.tar",
-  "cvss": [
-   "CVE-2024-0853:3.8"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20240820|cURL|AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024-2466 CVE-2024-2004) due to cURL libcurl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024-2466 CVE-2024-2004) due to cURL libcurl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "2466ma",
-   "3784ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2024-2004",
-   "CVE-2024-2398",
-   "CVE-2024-2466"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "2466ma.240719.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory6.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.0"
-  ],
-  "issued": "20240820",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix6.tar",
-  "cvss": [
-   "CVE-2024-2004:3.7",
-   "CVE-2024-2398:5.3",
-   "CVE-2024-2466:5.3"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20250604|cURL|AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of service (CVE-2024-9681) due to cURL libcurl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of service (CVE-2024-9681) due to cURL libcurl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "11053sa",
-   "14524ma",
-   "18924mc",
-   "3784ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2024-11053",
-   "CVE-2024-9681",
-   "CVE-2025-0167"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "11053sa.250506.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory7.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.1"
-  ],
-  "issued": "20250604",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix7.tar",
-  "cvss": [
-   "CVE-2024-11053:3.4",
-   "CVE-2024-9681:3.7",
-   "CVE-2025-0167:3.4"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20251210|cURL|AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "14524ma",
-   "18924mc",
-   "3784ma",
-   "7168mb",
-   "9086sa",
-   "CVE-2025-9086"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "9086sa.251123.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory8.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20251210",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix8.tar",
-  "cvss": [
-   "CVE-2025-9086:7.5"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20260415|cURL|Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524)": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524)",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "14524ma",
-   "18924mc",
-   "3784ma",
-   "7168mb",
-   "CVE-2025-14524"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "14524ma.260224.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory9.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20260415",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix9.tar",
-  "cvss": [
-   "CVE-2025-14524:5.3"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20260626|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 CVE-2026-3784 CVE-2026-5545)": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 CVE-2026-3784 CVE-2026-5545)",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "18924mc",
-   "3784ma",
-   "7168mb",
-   "CVE-2025-14819",
-   "CVE-2026-1965",
-   "CVE-2026-3783",
-   "CVE-2026-3784",
-   "CVE-2026-5545"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "3784ma.260518.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory10.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20260626",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix10.tar",
-  "cvss": [
-   "CVE-2025-14819:5.3",
-   "CVE-2026-1965:6.5",
-   "CVE-2026-3783:5.3",
-   "CVE-2026-3784:6.5",
-   "CVE-2026-5545:6.5"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20260728|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-8286 CVE-2026-8458 CVE-2026-8924 CVE-2026-8927 CVE-2026-8932 CVE-2026-9547)": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-8286 CVE-2026-8458 CVE-2026-8924 CVE-2026-8927 CVE-2026-8932 CVE-2026-9547)",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "10536ma",
-   "18924mc",
-   "7168mb",
-   "CVE-2026-10536",
-   "CVE-2026-11856",
-   "CVE-2026-8286",
-   "CVE-2026-8458",
-   "CVE-2026-8924",
-   "CVE-2026-8927",
-   "CVE-2026-8932",
-   "CVE-2026-9547"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "10536ma.260722.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory11.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20260728",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix11.tar",
-  "cvss": [
-   "CVE-2026-10536:9.8",
-   "CVE-2026-11856:9.8",
-   "CVE-2026-8286:8.1",
-   "CVE-2026-8458:6.5",
-   "CVE-2026-8924:9.1",
-   "CVE-2026-8927:9.1",
-   "CVE-2026-8932:7.5",
-   "CVE-2026-9547:7.4"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20260921|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "18924mc",
-   "7168mb",
-   "CVE-2026-4873",
-   "CVE-2026-6253",
-   "CVE-2026-6276",
-   "CVE-2026-6429",
-   "CVE-2026-7168"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "7168mb.260916.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory12.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20260921",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix12.tar",
-  "cvss": [
-   "CVE-2026-4873:5.9",
-   "CVE-2026-6253:5.9",
-   "CVE-2026-6276:7.5",
-   "CVE-2026-6429:5.3",
-   "CVE-2026-7168:5.3"
-  ],
-  "reboot": "no"
- },
- "aix|sec|18924mc|20261014|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl": {
-  "type": "sec",
-  "product": "aix",
-  "versions": [
-   "cURL"
-  ],
-  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl",
-  "aparNo": "18924mc",
-  "aparNoSet": [
-   "18924mc",
-   "CVE-2026-13608",
-   "CVE-2026-18924",
-   "CVE-2026-19931",
-   "CVE-2026-80230",
-   "CVE-2026-80231",
-   "CVE-2026-82209"
-  ],
-  "fixedIn": "See Bulletin",
-  "ifixes": [
-   "18924mc.261006.epkg.Z"
-  ],
-  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory13.asc",
-  "filesets": [
-   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
-   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
-   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
-  ],
-  "issued": "20261014",
-  "updated": "null",
-  "siblings": [],
-  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix13.tar",
-  "cvss": [
-   "CVE-2026-13608:7.4",
-   "CVE-2026-18924:9.1",
-   "CVE-2026-19931:9.8",
-   "CVE-2026-80230:7.5",
-   "CVE-2026-80231:7.5",
-   "CVE-2026-82209:8.2"
-  ],
-  "reboot": "no"
- },
  "aix|sec|3013ma|20240930|OpenSSL|AIX is vulnerable to a denial of service (CVE-2024-6119) due to OpenSSL": {
   "type": "sec",
   "product": "aix",
@@ -1267,6 +724,611 @@
    "CVE-2023-48795:5.9",
    "CVE-2023-51384:4.4",
    "CVE-2023-51385:9.8"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20230526|cURL|AIX is vulnerable to security restrictions bypass due to curl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to security restrictions bypass due to curl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "32221a",
+   "3784ma",
+   "46218ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2022-32221",
+   "curl7791a",
+   "curl7791mb",
+   "curl812sa"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "32221a.230524.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0"
+  ],
+  "issued": "20230526",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix.tar",
+  "cvss": [
+   "CVE-2022-32221:8.2"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20230629|cURL|Multiple vulnerabilities cURL libcurl affect AIX": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities cURL libcurl affect AIX",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "3784ma",
+   "46218ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2022-27782",
+   "CVE-2022-32206",
+   "CVE-2022-43551",
+   "CVE-2022-43552",
+   "CVE-2023-23916",
+   "CVE-2023-27533",
+   "CVE-2023-27534",
+   "CVE-2023-27535",
+   "CVE-2023-27536",
+   "CVE-2023-27537",
+   "CVE-2023-27538",
+   "curl7791a",
+   "curl7791mb",
+   "curl812sa"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "curl7791a.230622.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory2.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0"
+  ],
+  "issued": "20230629",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix2.tar",
+  "cvss": [
+   "CVE-2022-27782:9.8",
+   "CVE-2022-32206:4.3",
+   "CVE-2022-43551:7.5",
+   "CVE-2022-43552:5.9",
+   "CVE-2023-23916:7.5",
+   "CVE-2023-27533:8.2",
+   "CVE-2023-27534:7.5",
+   "CVE-2023-27535:5.9",
+   "CVE-2023-27536:5.9",
+   "CVE-2023-27537:7.5",
+   "CVE-2023-27538:4.0"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20231212|cURL|Multiple vulnerabilities in cURL libcurl affect AIX": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities in cURL libcurl affect AIX",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "3784ma",
+   "46218ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2023-38545",
+   "CVE-2023-38546",
+   "curl7791mb",
+   "curl812sa"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "curl7791mb.231120.epkg.Z",
+   "curl812sa.231120.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory3.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0"
+  ],
+  "issued": "20231212",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix3.tar",
+  "cvss": [
+   "CVE-2023-38545:8.1",
+   "CVE-2023-38546:3.7"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20240306|cURL|AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218)": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218)",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "3784ma",
+   "46218ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2023-46218"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "46218ma.240227.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory4.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0"
+  ],
+  "issued": "20240306",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix4.tar",
+  "cvss": [
+   "CVE-2023-46218:6.5"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20240620|cURL|AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853)": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853)",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "3784ma",
+   "7168mb",
+   "853sa",
+   "86409md",
+   "9086sa",
+   "CVE-2024-0853"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "853sa.240503.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory5.asc",
+  "filesets": [
+   "oss.lib.libcurl:8.5.0.0-8.5.0.0"
+  ],
+  "issued": "20240620",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix5.tar",
+  "cvss": [
+   "CVE-2024-0853:3.8"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20240820|cURL|AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024-2466 CVE-2024-2004) due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024-2466 CVE-2024-2004) due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "2466ma",
+   "3784ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2024-2004",
+   "CVE-2024-2398",
+   "CVE-2024-2466"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "2466ma.240719.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory6.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.0"
+  ],
+  "issued": "20240820",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix6.tar",
+  "cvss": [
+   "CVE-2024-2004:3.7",
+   "CVE-2024-2398:5.3",
+   "CVE-2024-2466:5.3"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20250604|cURL|AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of service (CVE-2024-9681) due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of service (CVE-2024-9681) due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "11053sa",
+   "14524ma",
+   "18924mc",
+   "3784ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2024-11053",
+   "CVE-2024-9681",
+   "CVE-2025-0167"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "11053sa.250506.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory7.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.1"
+  ],
+  "issued": "20250604",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix7.tar",
+  "cvss": [
+   "CVE-2024-11053:3.4",
+   "CVE-2024-9681:3.7",
+   "CVE-2025-0167:3.4"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20251210|cURL|AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "14524ma",
+   "18924mc",
+   "3784ma",
+   "7168mb",
+   "86409md",
+   "9086sa",
+   "CVE-2025-9086"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "9086sa.251123.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory8.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20251210",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix8.tar",
+  "cvss": [
+   "CVE-2025-9086:7.5"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20260415|cURL|Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524)": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524)",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "14524ma",
+   "18924mc",
+   "3784ma",
+   "7168mb",
+   "86409md",
+   "CVE-2025-14524"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "14524ma.260224.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory9.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20260415",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix9.tar",
+  "cvss": [
+   "CVE-2025-14524:5.3"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20260626|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 CVE-2026-3784 CVE-2026-5545)": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 CVE-2026-3784 CVE-2026-5545)",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "18924mc",
+   "3784ma",
+   "7168mb",
+   "86409md",
+   "CVE-2025-14819",
+   "CVE-2026-1965",
+   "CVE-2026-3783",
+   "CVE-2026-3784",
+   "CVE-2026-5545"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "3784ma.260518.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory10.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20260626",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix10.tar",
+  "cvss": [
+   "CVE-2025-14819:5.3",
+   "CVE-2026-1965:6.5",
+   "CVE-2026-3783:5.3",
+   "CVE-2026-3784:6.5",
+   "CVE-2026-5545:6.5"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20260728|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-8286 CVE-2026-8458 CVE-2026-8924 CVE-2026-8927 CVE-2026-8932 CVE-2026-9547)": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-8286 CVE-2026-8458 CVE-2026-8924 CVE-2026-8927 CVE-2026-8932 CVE-2026-9547)",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "10536ma",
+   "18924mc",
+   "7168mb",
+   "86409md",
+   "CVE-2026-10536",
+   "CVE-2026-11856",
+   "CVE-2026-8286",
+   "CVE-2026-8458",
+   "CVE-2026-8924",
+   "CVE-2026-8927",
+   "CVE-2026-8932",
+   "CVE-2026-9547"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "10536ma.260722.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory11.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20260728",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix11.tar",
+  "cvss": [
+   "CVE-2026-10536:9.8",
+   "CVE-2026-11856:9.8",
+   "CVE-2026-8286:8.1",
+   "CVE-2026-8458:6.5",
+   "CVE-2026-8924:9.1",
+   "CVE-2026-8927:9.1",
+   "CVE-2026-8932:7.5",
+   "CVE-2026-9547:7.4"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20260921|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "18924mc",
+   "7168mb",
+   "86409md",
+   "CVE-2026-4873",
+   "CVE-2026-6253",
+   "CVE-2026-6276",
+   "CVE-2026-6429",
+   "CVE-2026-7168"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "7168mb.260916.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory12.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20260921",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix12.tar",
+  "cvss": [
+   "CVE-2026-4873:5.9",
+   "CVE-2026-6253:5.9",
+   "CVE-2026-6276:7.5",
+   "CVE-2026-6429:5.3",
+   "CVE-2026-7168:5.3"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20261014|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "18924mc",
+   "86409md",
+   "CVE-2026-13608",
+   "CVE-2026-18924",
+   "CVE-2026-19931",
+   "CVE-2026-80230",
+   "CVE-2026-80231",
+   "CVE-2026-82209"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "18924mc.261006.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory13.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20261014",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix13.tar",
+  "cvss": [
+   "CVE-2026-13608:7.4",
+   "CVE-2026-18924:9.1",
+   "CVE-2026-19931:9.8",
+   "CVE-2026-80230:7.5",
+   "CVE-2026-80231:7.5",
+   "CVE-2026-82209:8.2"
+  ],
+  "reboot": "no"
+ },
+ "aix|sec|86409md|20261218|cURL|Multiple vulnerabilities impacts AIX due to cURL libcurl": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "cURL"
+  ],
+  "apAbstract": "Multiple vulnerabilities impacts AIX due to cURL libcurl",
+  "aparNo": "86409md",
+  "aparNoSet": [
+   "86409md",
+   "CVE-2026-86409",
+   "CVE-2026-86410",
+   "CVE-2026-86414",
+   "CVE-2026-87863",
+   "CVE-2026-87864",
+   "CVE-2026-92388",
+   "CVE-2026-92389",
+   "CVE-2026-92390",
+   "CVE-2026-92391",
+   "CVE-2026-94266"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "86409md.261202.epkg.Z"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_advisory14.asc",
+  "filesets": [
+   "oss.lib.libcurl:7.79.1.0-7.79.1.0",
+   "oss.lib.libcurl:8.1.2.0-8.1.2.0",
+   "oss.lib.libcurl:8.5.0.0-8.5.0.2"
+  ],
+  "issued": "20261218",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/curl_fix14.tar",
+  "cvss": [
+   "CVE-2026-86409:5.5",
+   "CVE-2026-86410:5.5",
+   "CVE-2026-86414:5.5",
+   "CVE-2026-87863:5.5",
+   "CVE-2026-87864:5.5",
+   "CVE-2026-92388:5.5",
+   "CVE-2026-92389:5.5",
+   "CVE-2026-92390:5.5",
+   "CVE-2026-92391:5.5",
+   "CVE-2026-94266:5.5"
   ],
   "reboot": "no"
  },
@@ -13051,6 +13113,39 @@
   ],
   "reboot": "no"
  },
+ "aix|sec|CVE-2026-124317|20261218|Python|Multiple vulnerabilities in Python affect AIX": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "Python"
+  ],
+  "apAbstract": "Multiple vulnerabilities in Python affect AIX",
+  "aparNo": "CVE-2026-124317",
+  "aparNoSet": [
+   "CVE-2026-124317",
+   "CVE-2026-134703"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "See",
+   "Bulletin"
+  ],
+  "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/python_advisory24.asc",
+  "filesets": [
+   "python3.9.base:3.9.0.0-3.9.24.0",
+   "python3.11.base:3.11.0.0-3.11.18.0",
+   "python3.14.base:3.14.0.0-3.14.10.0"
+  ],
+  "issued": "20261218",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/python_fix24.tar",
+  "cvss": [
+   "CVE-2026-124317:4.8",
+   "CVE-2026-134703:3.7"
+  ],
+  "reboot": "no"
+ },
  "aix|sec|CVE-2026-129891|20261214|Perl|Multiple Perl vulnerabilities impact AIX.": {
   "type": "sec",
   "product": "aix",
@@ -13072,10 +13167,11 @@
   "filesets": [
    "perl.rte:5.28.0.0-5.28.1.15",
    "perl.rte:5.34.0.0-5.34.1.15",
-   "perl.rte:5.38.0.0-5.38.2.10"
+   "perl.rte:5.38.0.0-5.38.2.10",
+   "perl.rte:5.42.0.0-5.42.0.0"
   ],
   "issued": "20261214",
-  "updated": "null",
+  "updated": "20261218",
   "siblings": [],
   "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/perl_fix17.tar",
   "cvss": [

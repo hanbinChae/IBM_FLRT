@@ -2581,5 +2581,208 @@
   "type": "changed",
   "key": "VM950_236",
   "detail": "update: None -> 'VM950_251'"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20230526",
+  "detail": "AIX is vulnerable to security restrictions bypass due to curl | fixedIn=See Bulletin | reboot=no | CVSS max=8.2"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20230629",
+  "detail": "Multiple vulnerabilities cURL libcurl affect AIX | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20231212",
+  "detail": "Multiple vulnerabilities in cURL libcurl affect AIX | fixedIn=See Bulletin | reboot=no | CVSS max=8.1"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20240306",
+  "detail": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218) | fixedIn=See Bulletin | reboot=no | CVSS max=6.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20240620",
+  "detail": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853) | fixedIn=See Bulletin | reboot=no | CVSS max=3.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20240820",
+  "detail": "AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024- | fixedIn=See Bulletin | reboot=no | CVSS max=5.3"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20250604",
+  "detail": "AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of | fixedIn=See Bulletin | reboot=no | CVSS max=3.7"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20251210",
+  "detail": "AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20260415",
+  "detail": "Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524) | fixedIn=See Bulletin | reboot=no | CVSS max=5.3"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20260626",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 | fixedIn=See Bulletin | reboot=no | CVSS max=6.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20260728",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-828 | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20260921",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20261014",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "86409md [aix/sec] 20261218",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=5.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "added",
+  "key": "CVE-2026-124317 [aix/sec] 20261218",
+  "detail": "Multiple vulnerabilities in Python affect AIX | fixedIn=See Bulletin | reboot=no | CVSS max=4.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20230526",
+  "detail": "AIX is vulnerable to security restrictions bypass due to curl | fixedIn=See Bulletin | reboot=no | CVSS max=8.2"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20230629",
+  "detail": "Multiple vulnerabilities cURL libcurl affect AIX | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20231212",
+  "detail": "Multiple vulnerabilities in cURL libcurl affect AIX | fixedIn=See Bulletin | reboot=no | CVSS max=8.1"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20240306",
+  "detail": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2023-46218) | fixedIn=See Bulletin | reboot=no | CVSS max=6.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20240620",
+  "detail": "AIX is vulnerable to security restrictions bypass due to cURL libcurl (CVE-2024-0853) | fixedIn=See Bulletin | reboot=no | CVSS max=3.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20240820",
+  "detail": "AIX is vulnerable to a denial of service (CVE-2024-2398) and security restrictions bypass (CVE-2024- | fixedIn=See Bulletin | reboot=no | CVSS max=5.3"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20250604",
+  "detail": "AIX is vulnerable to sensitive information disclosure (CVE-2025-0167 CVE-2024-11053) and a denial of | fixedIn=See Bulletin | reboot=no | CVSS max=3.7"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20251210",
+  "detail": "AIX is vulnerable to a denial of service (CVE-2025-9086) due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20260415",
+  "detail": "Vulnerability impacts AIX due to cURL libcurl (CVE-2025-14524) | fixedIn=See Bulletin | reboot=no | CVSS max=5.3"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20260626",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2025-14819 CVE-2026-1965 CVE-2026-3783 | fixedIn=See Bulletin | reboot=no | CVSS max=6.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20260728",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl (CVE-2026-10536 CVE-2026-11856 CVE-2026-828 | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20260921",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "removed",
+  "key": "18924mc [aix/sec] 20261014",
+  "detail": "Multiple vulnerabilities impacts AIX due to cURL libcurl | fixedIn=See Bulletin | reboot=no | CVSS max=9.8"
+ },
+ {
+  "time": "2026-12-19T00:03:20",
+  "product": "apar",
+  "type": "changed",
+  "key": "CVE-2026-129891 [aix/sec] 20261214",
+  "detail": "filesets: ['perl.rte:5.28.0.0-5.28.1.15', 'perl.rte:5.34.0.0-5.34.1.15', 'perl.rte:5.38... -> ['perl.rte:5.28.0.0-5.28.1.15', 'perl.rte:5.34.0.0-5.34.1.15', 'perl.rte:5.38..., updated: 'null' -> '20261218'"
  }
 ]
