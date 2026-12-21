@@ -12,11 +12,12 @@ import argparse
 import json
 import logging
 import os
+import re
 import smtplib
 import sys
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -50,6 +51,8 @@ DEFAULT_CONFIG = {
     # 비교에서 제외할 필드. URL 필드는 변경이 잦아 기본 제외합니다.
     "ignore_fields": ["inputurl", "updateurl", "upgradeurl"],
     "max_lines_in_alert": 60,
+    # history.json 보관 일수. 이보다 오래된 이력은 실행할 때 정리합니다. 0 이하면 정리하지 않습니다.
+    "history_keep_days": 90,
     # Slack / Teams / Discord 등 {"text": "..."} 형식을 받는 Webhook URL. 빈 값이면 사용 안 함.
     "webhook_url": "",
     "email": {
@@ -152,6 +155,41 @@ def events(product, added, removed, changed, new, old, ignore):
     return out
 
 
+_CHAIN = re.compile(r"^(update|upgrade): '([^']*)' -> '([^']*)'$")
+
+
+def compact(evs):
+    """같은 실행의 제품 안에서 update/upgrade 가 같은 새 버전을 가리키도록 바뀐 변경을 1건으로 묶습니다.
+
+    새 펌웨어가 나오면 구버전 수십 개의 update/upgrade 대상이 연쇄로 바뀌어 한 번에 수백 건이 기록되므로,
+    이력(history)에는 묶어서 남깁니다. 알림 본문은 묶지 않은 원본 이벤트를 씁니다.
+    """
+    out, groups = [], {}
+    for e in evs:
+        m = _CHAIN.match(e["detail"]) if e["type"] == "changed" else None
+        if not m:
+            out.append(e)
+            continue
+        groups.setdefault((m.group(1), m.group(3)), []).append(e)
+    for (field, target), members in groups.items():
+        if len(members) == 1:
+            out.append(members[0])
+            continue
+        keys = [m["key"] for m in members]
+        sample = ", ".join(keys[:3]) + ("..." if len(keys) > 3 else "")
+        out.append({"type": "changed", "key": f"{keys[0]} 외 {len(keys) - 1}건",
+                    "detail": f"{field} -> {target!r} ({len(keys)}건: {sample})"})
+    return out
+
+
+def prune(history, keep_days, now):
+    """보관 기간(keep_days)이 지난 이력을 제거합니다. keep_days 가 0 이하면 그대로 둡니다."""
+    if keep_days <= 0:
+        return history
+    cutoff = (now - timedelta(days=keep_days)).isoformat(timespec="seconds")
+    return [h for h in history if h["time"] >= cutoff]
+
+
 def describe(product, evs, limit):
     lines = [f"[{product}] {TYPE_LABEL[e['type']]}: {e['key']}  {e['detail']}" for e in evs]
     if len(lines) > limit:
@@ -229,13 +267,14 @@ def run(cfg):
             evs = events(product, added, removed, changed, new, old, ignore)
             all_lines += describe(product, evs, cfg["max_lines_in_alert"])
             now = datetime.now().isoformat(timespec="seconds")
-            history += [{"time": now, "product": product, **e} for e in evs]
+            history += [{"time": now, "product": product, **e} for e in compact(evs)]
             logging.info("%s: 추가 %d / 삭제 %d / 변경 %d", product, len(added), len(removed), len(changed))
             snap.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             logging.info("%s: 변경 없음 (%d건)", product, len(new))
             print(f"{product}: 변경 없음 ({len(new)}건)")
 
+    history = prune(history, cfg["history_keep_days"], datetime.now())
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     flrt_dashboard.render(BASE_DIR, cfg, state, history)
