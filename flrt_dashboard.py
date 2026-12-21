@@ -315,6 +315,18 @@ def _a(url, text):
 MTM_SHOW = 3
 
 
+def _hist_key_cell(h):
+    """변경 이력의 항목 열. 묶음 이벤트(items 보유)는 '외 N건'을 클릭하면 전체 항목이 펼쳐집니다."""
+    items = h.get("items") or []
+    if len(items) <= 1:
+        return f"<td>{escape(h['key'])}</td>"
+    full = ", ".join(items)
+    return (f"<td class='mtm' data-v=\"{escape(h['key'])}\"><span class='mshort'>{escape(items[0])} "
+            f"<a href='#' class='mmore' title=\"클릭하면 전체 {len(items)}건 표시\">외 {len(items) - 1}건</a></span>"
+            f"<span class='mfull' hidden><span class='mscroll'>{escape(full)}</span>"
+            f"<a href='#' class='mless'>접기</a></span></td>")
+
+
 def _list_cell(items, suffix="개"):
     """목록 값. 앞 MTM_SHOW개만 보이고 '외 N'을 클릭하면 전체가 펼쳐집니다(접기로 복귀)."""
     items = [str(x).strip() for x in items if str(x).strip()]
@@ -470,7 +482,7 @@ def render(base_dir, cfg, state, history):
         for h in reversed(history[-100:]):
             rows.append(f"<tr><td>{escape(h['time'][:16].replace('T', ' '))}</td><td>{escape(h['product'])}</td>"
                         f"<td><span class='tag t-{h['type']}'>{label[h['type']]}</span></td>"
-                        f"<td>{escape(h['key'])}</td><td>{escape(h['detail'])}</td></tr>")
+                        f"{_hist_key_cell(h)}<td>{escape(h['detail'])}</td></tr>")
         hist_html = (f"<div class='wrap'><table><thead><tr><th{DESC}>시각</th><th>제품</th><th>구분</th><th>항목</th>"
                      f"<th>상세</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
     else:

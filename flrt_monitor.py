@@ -163,6 +163,7 @@ def compact(evs):
 
     새 펌웨어가 나오면 구버전 수십 개의 update/upgrade 대상이 연쇄로 바뀌어 한 번에 수백 건이 기록되므로,
     이력(history)에는 묶어서 남깁니다. 알림 본문은 묶지 않은 원본 이벤트를 씁니다.
+    묶은 이벤트에는 전체 항목 목록을 items 로 함께 저장해 대시보드에서 펼쳐 볼 수 있게 합니다.
     """
     out, groups = [], {}
     for e in evs:
@@ -176,9 +177,8 @@ def compact(evs):
             out.append(members[0])
             continue
         keys = [m["key"] for m in members]
-        sample = ", ".join(keys[:3]) + ("..." if len(keys) > 3 else "")
         out.append({"type": "changed", "key": f"{keys[0]} 외 {len(keys) - 1}건",
-                    "detail": f"{field} -> {target!r} ({len(keys)}건: {sample})"})
+                    "detail": f"{field} -> {target!r} ({len(keys)}건)", "items": keys})
     return out
 
 
