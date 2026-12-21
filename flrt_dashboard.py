@@ -3,56 +3,176 @@ import json
 import re
 from datetime import date, datetime, timedelta
 from html import escape
+from pathlib import Path
 
 EOS_SOON_DAYS = 180
 NAMES = {"apar": "APAR(보안/HIPER)", "aix": "AIX 버전별 정보", "fw": "FW 버전별 정보"}
 
 CSS = """
 *{box-sizing:border-box}
-body{font:14px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1f2328}
-header{background:#161616;color:#fff;padding:16px 28px}
-header h1{margin:0;font-size:18px;font-weight:600}
-header .sub{color:#c6c6c6;font-size:12px;margin-top:2px}
-main{max-width:1280px;margin:0 auto;padding:20px 28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
-.card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:14px 16px}
-.card .l{color:#57606a;font-size:12px}
-.card .v{font-size:26px;font-weight:600}
-.card .s{font-size:12px;color:#57606a}
-.card.warn .v{color:#b45309}.card.bad .v{color:#da1e28}.card.ok .v{color:#198038}
-section{background:#fff;border:1px solid #e0e0e0;border-radius:4px;margin-bottom:20px}
-section>h2{margin:0;padding:12px 16px;font-size:15px;border-bottom:1px solid #e0e0e0}
+body{font:13px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;background:#f4f6f8;color:#1e293b}
+
+/* 상단 글로벌 헤더 (IBM Carbon Navigation) */
+.top-nav{background:#161616;color:#fff;height:48px;display:flex;align-items:center;padding:0 24px;gap:12px;user-select:none}
+.top-nav .ibm-logo{display:flex;align-items:center}
+.top-nav .nav-sep{color:#525252;font-weight:300}
+.top-nav .nav-brand{font-size:14px;font-weight:600;color:#fff;letter-spacing:-0.2px}
+.top-nav .nav-sub{font-size:12px;color:#a8a8a8;margin-left:4px}
+
+/* 메인 컨테이너 */
+main{max-width:1440px;margin:0 auto;padding:24px 28px 40px}
+
+/* 페이지 헤더 & 유틸리티 바 */
+.page-header{margin-bottom:20px}
+.title-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.page-title{margin:0;font-size:22px;font-weight:700;color:#0f172a;letter-spacing:-0.4px}
+.pill-badge{background:#e2e8f0;color:#475569;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px}
+
+.meta-row{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#64748b}
+.meta-left{display:flex;align-items:center;gap:8px}
+.meta-sep{color:#cbd5e1}
+.meta-right{display:flex;align-items:center;gap:8px}
+.btn-icon-text{background:#fff;border:1px solid #cbd5e1;border-radius:4px;padding:5px 10px;font:inherit;font-size:12px;font-weight:500;color:#334155;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.btn-icon-text:hover{background:#f8fafc;border-color:#94a3b8;color:#0f172a}
+.btn-icon{background:#fff;border:1px solid #cbd5e1;border-radius:4px;width:30px;height:28px;padding:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#475569;transition:all .15s}
+.btn-icon:hover{background:#f8fafc;border-color:#94a3b8;color:#0f172a}
+
+/* 통계 카드 섹션 (6개 그리드) */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:1200px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:14px 16px;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:120px;box-shadow:0 1px 2px rgba(0,0,0,0.02)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.card .l{color:#334155;font-size:12px;font-weight:600}
+.card .v{font-size:26px;font-weight:700;color:#0f172a;line-height:1.2;margin-bottom:4px}
+.card .s{font-size:11px;color:#64748b;line-height:1.4}
+.card .s-bot{font-size:11px;color:#94a3b8;margin-top:4px}
+.card.ok .v{color:#0f172a}
+.card.eos-zero .v{color:#16a34a}
+.badge-alert{background:#da1e28;color:#fff;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;cursor:pointer}
+.card-indicator-line{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0f62fe 0%,#0f62fe 50%,#da1e28 50%,#da1e28 100%);border-radius:0 0 6px 6px;cursor:pointer}
+
+/* 즉시 반응하는 CSS 툴팁 */
+[data-tip]{position:relative}
+[data-tip]::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:calc(100% + 6px);
+  right:0;
+  background:#0f172a;
+  color:#f8fafc;
+  font-size:11px;
+  font-weight:500;
+  padding:5px 9px;
+  border-radius:5px;
+  white-space:nowrap;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .12s ease-in-out, visibility .12s ease-in-out;
+  pointer-events:none;
+  z-index:99;
+  box-shadow:0 4px 10px rgba(0,0,0,0.18);
+  line-height:1.3;
+}
+.card-indicator-line[data-tip]::after{
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  bottom:10px;
+}
+[data-tip]:hover::after{
+  opacity:1;
+  visibility:visible;
+}
+.pill-cnt{display:inline-block;background:#f1f5f9;color:#475569;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;margin-top:4px}
+
+/* 메인 섹션 & 테이블 */
+section{background:#fff;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.02)}
+.sec-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #e2e8f0}
+.sec-head>h2{margin:0;font-size:14px;font-weight:700;color:#0f172a}
+
+.search-box{display:inline-flex;align-items:center;position:relative}
+.search-box input{width:220px;height:32px;padding:6px 10px 6px 30px;border:none;border-bottom:1px solid #8d8d8d;border-radius:0;font:inherit;font-size:12.5px;background:#f4f4f4;color:#161616;outline:none;transition:all .15s}
+.search-box input::placeholder{color:#6f6f6f;font-weight:400}
+.search-box input:focus{background:#fff;outline:2px solid #0f62fe;outline-offset:-2px}
+.search-box svg{position:absolute;left:9px;color:#525252;pointer-events:none}
+
 .wrap{overflow:auto;max-height:560px;resize:vertical;min-height:80px}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:6px 12px;border-bottom:1px solid #eee;white-space:nowrap}
-td{overflow:hidden;text-overflow:ellipsis}
-th{position:sticky;top:0;background:#f4f5f7;font-weight:600;z-index:1;cursor:pointer;user-select:none;overflow:hidden;text-overflow:ellipsis}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+td{overflow:hidden;text-overflow:ellipsis;color:#334155}
+th{position:sticky;top:0;background:#f1f5f9;color:#475569;font-weight:600;font-size:12px;z-index:1;cursor:pointer;user-select:none;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #e2e8f0}
+th:hover{background:#e2e8f0}
+th[data-d=asc]::after{content:" \\25B2";color:#0f62fe;font-size:10px}
+th[data-d=desc]::after{content:" \\25BC";color:#0f62fe;font-size:10px}
+tr:hover td{background:#f8fafc}
 td.mtm,td.wc{white-space:normal;word-break:break-word;min-width:0;line-height:1.45}
 #pane-apar td{vertical-align:top}
 .mscroll{display:block;max-height:130px;overflow-y:auto;padding-right:4px}
-.mmore,.mless{font-size:11px;white-space:nowrap}
+.mmore,.mless{font-size:11px;white-space:nowrap;color:#0f62fe;font-weight:500}
 .rz{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize}
 .rz:hover{background:rgba(15,98,254,.35)}
-th:hover{background:#e8eaed}
-th[data-d=asc]::after{content:" \\25B2";color:#0f62fe;font-size:10px}
-th[data-d=desc]::after{content:" \\25BC";color:#0f62fe;font-size:10px}
-tr:hover td{background:#fafbfc}
-.tag{display:inline-block;padding:0 8px;border-radius:10px;font-size:11px;font-weight:600}
-.t-added,.t-ok{background:#defbe6;color:#198038}
-.t-removed,.t-eos,.t-critical{background:#fff1f1;color:#da1e28}
-.t-changed,.t-soon,.t-medium{background:#fcf4d6;color:#8a6100}
-.t-high{background:#ffe8d6;color:#c2410c}
-.t-low{background:#e5f0ff;color:#0043ce}
-.empty{padding:16px;color:#57606a}
-.bar{padding:10px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bar input{width:320px;padding:6px 10px;border:1px solid #c6c6c6;border-radius:3px;font:inherit}
-.bar select{padding:6px 8px;border:1px solid #c6c6c6;border-radius:3px;font:inherit;background:#fff}
-.bar .cnt{color:#57606a;font-size:12px;margin-left:auto}
-.tabs{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid #e0e0e0}
-.tabs button{border:0;background:none;padding:8px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+
+/* 태그 및 칩 스타일 */
+.tag{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+.tag-ic{font-size:10px;line-height:1}
+.t-added,.t-ok{background:#dcfce7;color:#15803d}
+.t-removed,.t-eos,.t-critical{background:#fee2e2;color:#b91c1c}
+.t-changed,.t-soon,.t-medium{background:#fef3c7;color:#92400e}
+.t-high{background:#ffedd5;color:#c2410c}
+.t-low{background:#e0f2fe;color:#0369a1}
+
+.chip{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-size:11px;font-weight:500;padding:1px 6px;border-radius:4px;margin-left:4px;white-space:nowrap}
+
+.empty{padding:16px;color:#64748b}
+.bar{padding:10px 18px;border-bottom:1px solid #e2e8f0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff}
+.bar .search-box input{width:320px}
+.bar select{height:32px;padding:4px 10px;border:none;border-bottom:1px solid #8d8d8d;border-radius:0;font:inherit;font-size:12.5px;background:#f4f4f4;color:#161616;outline:none}
+.bar select:focus{background:#fff;outline:2px solid #0f62fe;outline-offset:-2px}
+.bar .cnt{color:#64748b;font-size:12px;margin-left:auto;font-weight:500}
+
+/* AIX efix 3단 매트릭스 버튼 레이아웃 */
+.step-matrix{padding:12px 18px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
+.step-row{display:flex;align-items:center;gap:12px}
+.step-lbl{width:145px;flex-shrink:0;font-size:11.5px;font-weight:700;color:#475569;user-select:none;letter-spacing:-0.2px}
+.step-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn-chip{background:#fff;border:1px solid #cbd5e1;border-radius:4px;padding:4px 12px;font:inherit;font-size:12px;font-weight:500;color:#334155;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.btn-chip:hover{border-color:#0f62fe;background:#f0f6ff;color:#0f62fe}
+.btn-chip.on{background:#0f62fe;border-color:#0f62fe;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(15,98,254,0.2)}
+.btn-chip.on .badge-cnt{background:rgba(255,255,255,0.25);color:#fff}
+.btn-chip .badge-cnt{background:#f1f5f9;color:#64748b;font-size:11px;padding:1px 5px;border-radius:8px;font-weight:600}
+.step-empty-hint{font-size:12px;color:#94a3b8;font-style:italic}
+
+.lv-result-bar{padding:10px 18px;border-bottom:1px solid #e2e8f0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff}
+.lv-breadcrumb{display:inline-flex;align-items:center;height:32px;background:#f4f4f4;border:none;border-bottom:1px solid #8d8d8d;border-radius:0;padding:0 12px;font-size:12.5px;color:#161616;user-select:none}
+.lv-breadcrumb .bc-path{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.lv-breadcrumb .bc-arr{color:#8d8d8d;font-size:13px;line-height:1}
+.lv-breadcrumb .bc-seg{color:#161616}
+.lv-breadcrumb .bc-hl{color:#0f62fe;font-weight:700}
+.lv-breadcrumb .bc-code{color:#525252;font-size:11.5px;font-family:Consolas,monospace}
+
+.lv-result-bar .search-box input{width:220px}
+.lv-result-bar select{height:32px;padding:4px 10px;border:none;border-bottom:1px solid #8d8d8d;border-radius:0;font:inherit;font-size:12.5px;background:#f4f4f4;color:#161616;outline:none;transition:all .15s}
+.lv-result-bar select:focus{background:#fff;outline:2px solid #0f62fe;outline-offset:-2px}
+.lv-result-bar .cnt{color:#475569;font-size:12px;margin-left:auto;font-weight:500}
+
+.lv-efix-box{padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0}
+.lv-efix-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lv-efix-title{color:#475569;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn-copy-efix{background:#fff;border:1px solid #cbd5e1;border-radius:4px;padding:3px 10px;font:inherit;font-size:11px;font-weight:500;color:#334155;cursor:pointer;transition:all .15s}
+.btn-copy-efix:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+#lv-ta{width:100%;height:110px;font:12px/1.45 Consolas,"Courier New",monospace;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:4px;padding:8px 10px;outline:none;resize:vertical}
+#lv-ta:focus{border-color:#0f62fe}
+
+/* 탭 버튼 */
+.tabs{display:flex;gap:2px;padding:4px 18px 0;border-bottom:1px solid #e2e8f0;background:#fff}
+.tabs button{border:0;background:none;padding:10px 16px;font:inherit;font-size:13px;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;font-weight:500;transition:all .15s}
+.tabs button:hover{color:#0f172a}
 .tabs button.on{border-color:#0f62fe;color:#0f62fe;font-weight:600}
-.err{color:#da1e28}
-a{color:#0f62fe;text-decoration:none}
+
+.err{color:#b91c1c;background:#fef2f2}
+a{color:#0f62fe;text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
 """
 
 JS = """
@@ -61,11 +181,12 @@ function show(p){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   const af=document.getElementById('apar-filters');
   if(af)af.style.display=p==='apar'?'contents':'none';
+  const ff=document.getElementById('fw-filters');
+  if(ff)ff.style.display=p==='fw'?'contents':'none';
   initAll();
   filt();
 }
-// 표 크기 조절: 헤더 경계 드래그=컬럼 너비, 표 오른쪽 아래 모서리 드래그=높이.
-// 숨겨진 탭은 너비를 잴 수 없으므로 처음 보일 때 초기화합니다.
+
 function initTable(w){
   const t=w.querySelector('table');
   if(w.dataset.rz||!t||!w.offsetParent)return;
@@ -93,10 +214,11 @@ function initTable(w){
   });
 }
 function initAll(){document.querySelectorAll('.wrap').forEach(initTable)}
+
 function filt(){
   const q=document.getElementById('q').value.toLowerCase();
   const g=id=>{const e=document.getElementById(id);return e?e.value:''};
-  const sev=g('f-sev'),prod=g('f-prod'),typ=g('f-type');
+  const sev=g('f-sev'),prod=g('f-prod'),typ=g('f-type'),chip=g('f-chip');
   let shown=0,total=0;
   document.querySelectorAll('.pane').forEach(p=>{
     if(p.style.display==='none')return;
@@ -108,6 +230,9 @@ function filt(){
         if(prod&&d.prod!==prod)ok=false;
         if(typ&&d.type!==typ)ok=false;
       }
+      if(ok&&d.chip!==undefined){
+        if(chip&&d.chip!==chip)ok=false;
+      }
       r.style.display=ok?'':'none';
       total++;if(ok)shown++;
     });
@@ -115,6 +240,14 @@ function filt(){
   const c=document.getElementById('cnt');
   if(c)c.textContent=shown+' / '+total+'건';
 }
+
+function filtHist(){
+  const q=(document.getElementById('hist-q')?.value||'').toLowerCase();
+  document.querySelectorAll('#hist-table tbody tr').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
 function sortBy(th){
   const t=th.closest('table'),i=th.cellIndex,asc=th.dataset.d!=='asc';
   t.querySelectorAll('th').forEach(h=>h.removeAttribute('data-d'));
@@ -130,6 +263,20 @@ function sortBy(th){
   });
   rows.forEach(r=>tb.appendChild(r));
 }
+
+function exportCSV(){
+  const activePane=Array.from(document.querySelectorAll('.pane')).find(p=>p.style.display!=='none')||document.querySelector('#hist-table')?.closest('.wrap');
+  const table=activePane?activePane.querySelector('table'):document.querySelector('table');
+  if(!table)return;
+  const rows=Array.from(table.querySelectorAll('tr')).filter(r=>r.style.display!=='none');
+  const csv=rows.map(r=>Array.from(r.querySelectorAll('th,td')).map(c=>'"'+c.innerText.replace(/"/g,'""').trim()+'"').join(',')).join('\\r\\n');
+  const blob=new Blob(['\\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='flrt_export_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
 document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>sortBy(th)));
 document.addEventListener('click',e=>{
   const a=e.target.closest('.mmore,.mless');
@@ -143,45 +290,151 @@ initAll();
 filt();
 """
 
-# AIX 버전(TL-SP)별 efix 조회. 데이터는 __DATA__ 자리에 JSON 으로 삽입됩니다(브라우저에서 필터링/정렬).
-# 버전 입력창은 datalist 자동완성을 쓰고, 결과 표는 검색/필터/열 정렬을 지원합니다.
 LEVEL_JS = """
 (function(){
 const D=__DATA__;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=u=>typeof u==='string'&&/^(https?|ftp):\\/\\//.test(u);
 const $=id=>document.getElementById(id);
-const inp=$('lv-in');
-if(!inp)return;
-const SP=/^\\d{4}-\\d{2}-\\d{2}$/;
-const lv=Array.from(new Set(D.flatMap(r=>r.v.filter(v=>SP.test(v))))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
-const lvSet=new Set(lv);
-$('lv-list').innerHTML=lv.map(l=>'<option value="'+l+'">').join('');
-// 매칭 규칙
-// 1) versions 에 해당 SP(7300-02-04) 또는 빌드 표기(7300-02-04-2520)가 있으면 해당합니다.
-// 2) TL 표기(7300-02)는 그 TL 의 SP 가 하나도 명시되지 않은 경우에만 TL 전체로 봅니다.
-//    SP 가 따로 나열돼 있으면 나열된 SP 만 영향 대상이므로 TL 표기는 무시합니다.
-// 3) 2)로 걸린 경우에 한해, fixedIn 이 같은 TL 의 SP 이고 조회 버전이 그 이상이면 이미 수정된 것으로 제외합니다.
-//    versions 에 SP 가 명시된 경우는 fixedIn 과 모순되더라도 숨기지 않습니다(필요한 수정이 가려지는 쪽이 더 위험).
-const SPX=/^\\d{4}-\\d{2}-\\d{2}$/;
+
+const SP_RE=/^\\d{4}-\\d{2}-\\d{2}$/;
+const allSps=Array.from(new Set(D.flatMap(r=>r.v.filter(v=>SP_RE.test(v))))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+
+const VER_MAP={
+  '7300':'AIX 7.3',
+  '7200':'AIX 7.2',
+  '7100':'AIX 7.1',
+  '6100':'AIX 6.1',
+  '5300':'AIX 5.3'
+};
+
+const tree={};
+allSps.forEach(sp=>{
+  const ver=sp.slice(0,4);
+  const tl=sp.slice(0,7);
+  if(!tree[ver])tree[ver]={label:VER_MAP[ver]||('AIX '+ver),tls:{}};
+  if(!tree[ver].tls[tl])tree[ver].tls[tl]=[];
+  tree[ver].tls[tl].push(sp);
+});
+
 const hit=(r,l)=>{
   if(r.v.some(v=>v===l||v.startsWith(l+'-')))return true;
   const tl=l.slice(0,7);
   if(!r.v.includes(tl)||r.v.some(v=>v.length>7&&v.startsWith(tl+'-')))return false;
-  return !(SPX.test(r.x)&&r.x.slice(0,7)===tl&&l>=r.x);
+  return !(SP_RE.test(r.x)&&r.x.slice(0,7)===tl&&l>=r.x);
 };
-// [열 제목, 정렬 값]. 빈 값은 정렬 방향과 관계없이 항상 맨 아래로 보냅니다.
+
 const COLS=[['발행일',r=>r.i],['구분',r=>r.t],['APAR / CVE',r=>r.n],['심각도',r=>r.c],['요약',r=>r.a],
   ['efix 파일',r=>r.f.join(' ')],['재부팅',r=>r.r],['fixedIn',r=>r.x],['다운로드',r=>ok(r.d)?'1':'']];
-const out=$('lv-out'),ctl=$('lv-ctl'),sum=$('lv-sum');
+
+const matrix=$('lv-matrix'),out=$('lv-out');
+const pathBadge=$('lv-path-badge'),sum=$('lv-sum'),ctl=$('lv-ctl');
+
+if(!matrix)return;
+
 out.innerHTML='<div style="overflow:auto;max-height:520px"><table><thead><tr>'
   +COLS.map((c,i)=>'<th id="lv-h'+i+'" data-i="'+i+'">'+c[0]+'</th>').join('')
   +'</tr></thead><tbody id="lv-tb"></tbody></table></div>'
-  +'<div style="padding:10px 16px"><div style="color:#57606a;font-size:12px;margin-bottom:4px">efix 파일 목록 (현재 필터 기준, 중복 제거, 클릭하면 전체 선택)</div>'
-  +'<textarea id="lv-ta" readonly style="width:100%;height:120px;font:12px/1.4 Consolas,monospace" onfocus="this.select()"></textarea></div>';
-out.style.display='none';
+  +'<div class="lv-efix-box">'
+  +'<div class="lv-efix-head"><span class="lv-efix-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> efix 파일 목록 (현재 필터 기준, 중복 제거)</span>'
+  +'<button class="btn-copy-efix" onclick="copyEfixList()" id="btn-copy-efix">목록 복사</button></div>'
+  +'<textarea id="lv-ta" readonly onfocus="this.select()"></textarea></div>';
+
+const verKeys=Object.keys(tree).sort().reverse();
+let curVer=verKeys[0]||'7300';
+let curTl=Object.keys(tree[curVer]?.tls||{}).sort().reverse()[0]||'';
+let curSp=tree[curVer]?.tls[curTl]?.[0]||'';
 let cur=null,sk=0,sd='desc';
 const empty=v=>v===''||v==null||v==='null';
+
+function renderMatrix(){
+  // 1행: 버전 버튼들
+  const verBtns=verKeys.map(v=>{
+    const on=v===curVer?' on':'';
+    return `<button class="btn-chip${on}" onclick="pickVer('${v}')">${tree[v].label}</button>`;
+  }).join('');
+
+  // 2행: TL 버튼들
+  let tlBtns='';
+  if(curVer&&tree[curVer]){
+    const tls=Object.keys(tree[curVer].tls).sort().reverse();
+    tlBtns=tls.map(t=>{
+      const on=t===curTl?' on':'';
+      const cnt=tree[curVer].tls[t].length;
+      return `<button class="btn-chip${on}" onclick="pickTl('${t}')">TL ${t.slice(5)} <span class="badge-cnt">${cnt}</span></button>`;
+    }).join('');
+  }else{
+    tlBtns='<span class="step-empty-hint">버전을 먼저 선택하세요</span>';
+  }
+
+  // 3행: SP 버튼들
+  let spBtns='';
+  if(curVer&&curTl&&tree[curVer]?.tls[curTl]){
+    const sps=tree[curVer].tls[curTl];
+    spBtns=sps.map(s=>{
+      const on=s===curSp?' on':'';
+      return `<button class="btn-chip${on}" onclick="pickSp('${s}')">SP ${s.slice(8)}</button>`;
+    }).join('');
+  }else{
+    spBtns='<span class="step-empty-hint">TL을 먼저 선택하세요</span>';
+  }
+
+  matrix.innerHTML=`
+    <div class="step-row"><span class="step-lbl">AIX 버전</span><div class="step-btns">${verBtns}</div></div>
+    <div class="step-row"><span class="step-lbl">Technology Level (TL)</span><div class="step-btns">${tlBtns}</div></div>
+    <div class="step-row"><span class="step-lbl">Service Pack (SP)</span><div class="step-btns">${spBtns}</div></div>
+  `;
+}
+
+window.pickVer=function(v){
+  curVer=v;
+  const tls=Object.keys(tree[v]?.tls||{}).sort().reverse();
+  curTl=tls[0]||'';
+  curSp=tree[v]?.tls[curTl]?.[0]||'';
+  renderMatrix();
+  if(curSp)showResult(curSp);
+};
+
+window.pickTl=function(tl){
+  curTl=tl;
+  curSp=tree[curVer]?.tls[tl]?.[0]||'';
+  renderMatrix();
+  if(curSp)showResult(curSp);
+};
+
+window.pickSp=function(sp){
+  curSp=sp;
+  renderMatrix();
+  showResult(sp);
+};
+
+window.copyEfixList=function(){
+  const ta=$('lv-ta');
+  if(!ta||!ta.value)return;
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    const btn=$('btn-copy-efix');
+    if(btn){
+      const orig=btn.textContent;
+      btn.textContent='복사 완료!';
+      btn.style.color='#15803d';
+      btn.style.borderColor='#86efac';
+      setTimeout(()=>{btn.textContent=orig;btn.style.color='';btn.style.borderColor='';},1800);
+    }
+  });
+};
+
+function showResult(v){
+  cur={l:v,rows:D.filter(r=>hit(r,v)).sort((a,b)=>b.i.localeCompare(a.i))};
+  const tlNum=curTl?curTl.slice(5):'';
+  const spNum=v.slice(8);
+  if(pathBadge){
+    pathBadge.innerHTML=`<span class="bc-path"><span class="bc-seg">${tree[curVer]?.label||curVer}</span><span class="bc-arr">&rsaquo;</span><span class="bc-seg">TL ${tlNum}</span><span class="bc-arr">&rsaquo;</span><span class="bc-hl">SP ${spNum}</span><span class="bc-code">(${v})</span></span>`;
+  }
+  ctl.style.display='contents';
+  out.style.display='';
+  view();
+}
+
 function view(){
   if(!cur)return;
   const toks=$('lv-q').value.toLowerCase().split(/\\s+/).filter(Boolean);
@@ -201,7 +454,7 @@ function view(){
     return m*c;
   });
   const fx=Array.from(new Set(rs.flatMap(r=>r.f)));
-  sum.textContent=cur.l+' : APAR '+rs.length+' / '+cur.rows.length+'건 · efix 파일 '+fx.length+'개 · 재부팅 필요 '+rs.filter(r=>r.r==='yes').length+'건';
+  sum.textContent='APAR '+rs.length+' / '+cur.rows.length+'건 · efix 파일 '+fx.length+'개 · 재부팅 필요 '+rs.filter(r=>r.r==='yes').length+'건';
   $('lv-tb').innerHTML=rs.length?rs.map(r=>{
     const d=r.i.length===8?r.i.slice(0,4)+'-'+r.i.slice(4,6)+'-'+r.i.slice(6):r.i;
     const apar=ok(r.b)?'<a href="'+esc(r.b)+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>':esc(r.n);
@@ -209,24 +462,12 @@ function view(){
     const sv=r.s?'<span class="tag t-'+r.s+'">'+r.c.toFixed(1)+' '+r.s+'</span>':'';
     return '<tr><td>'+esc(d)+'</td><td>'+esc(r.t)+'</td><td>'+apar+'</td><td>'+sv+'</td><td style="white-space:normal;min-width:260px">'+esc(r.a)
       +'</td><td style="white-space:normal;word-break:break-all;min-width:240px">'+r.f.map(esc).join('<br>')+'</td><td>'+esc(r.r)+'</td><td>'+esc(r.x)+'</td><td>'+dl+'</td></tr>';
-  }).join(''):'<tr><td colspan="'+COLS.length+'" style="color:#57606a">조건에 맞는 APAR가 없습니다</td></tr>';
+  }).join(''):'<tr><td colspan="'+COLS.length+'" style="color:#64748b">조건에 맞는 APAR가 없습니다</td></tr>';
   $('lv-ta').value=fx.join('\\n');
   COLS.forEach((c,i)=>{const h=$('lv-h'+i);if(i===sk)h.setAttribute('data-d',sd);else h.removeAttribute('data-d')});
 }
-function pick(){
-  const v=inp.value.trim();
-  if(lvSet.has(v)){
-    cur={l:v,rows:D.filter(r=>hit(r,v)).sort((a,b)=>b.i.localeCompare(a.i))};
-    ctl.style.display='contents';out.style.display='';view();return;
-  }
-  cur=null;ctl.style.display='none';out.style.display='none';
-  if(!v){sum.textContent='';return}
-  const n=lv.filter(l=>l.includes(v)).length;
-  sum.textContent=n?'"'+v+'" 포함 버전 '+n+'개 - 목록에서 선택하세요':'일치하는 버전이 없습니다';
-}
-inp.addEventListener('input',pick);
-inp.addEventListener('change',pick);
-['lv-q','lv-sev','lv-reb','lv-typ'].forEach(id=>{const e=$(id);e.addEventListener('input',view);e.addEventListener('change',view)});
+
+['lv-q','lv-sev','lv-reb','lv-typ'].forEach(id=>{const e=$(id);if(e){e.addEventListener('input',view);e.addEventListener('change',view);}});
 out.addEventListener('click',e=>{
   const th=e.target.closest('th[data-i]');
   if(!th)return;
@@ -234,11 +475,12 @@ out.addEventListener('click',e=>{
   if(i===sk)sd=sd==='asc'?'desc':'asc';else{sk=i;sd='asc'}
   view();
 });
+
+renderMatrix();
+if(curSp)showResult(curSp);
 })();
 """
 
-# 파비콘: 별도 파일 없이 data URI 로 HTML 에 포함합니다(Pages 에는 dashboard.html 만 배포되므로).
-# IBM 로고(ibm.svg, 24x24 viewBox)의 path 를 IBM 블루(#0f62fe)로 칠한 것입니다.
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%230f62fe%22 d=%22"
            "M0 16.144h4.667v.668H0zM0 14.862h4.667v.67H0zM1.33 13.583h2.003v.671H1.33zM1.33 12.305h2.003v.67H1.33zM1.33 11.025h2.003v.671H1.33zM1.33 9.744h2.003v.671H1.33zM0 8.466h4.667v.67H0zM0 7.187h4.667v.67H0z"
            "M5.332 15.532h7.177c.12-.206.212-.433.267-.67H5.333v.67zM11.95 12.305H6.667v.67h5.843a2.67 2.67 0 00-.558-.67zM6.666 11.025v.671h5.285c.223-.188.41-.414.559-.671H6.666zM12.509 8.466H5.332v.67h7.443a2.891 2.891 0 00-.266-.67zM10.303 7.187H5.332v.67h6.685a2.522 2.522 0 00-1.714-.67z"
@@ -249,8 +491,12 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 vie
            "M17.327 12.975h2.679l.229-.67h-3.138zM14.665 10.415h3.602l-.231-.671h-3.371zM19.51 9.136H24v-.67h-4.262z"
            "%22/%3E%3C/svg%3E")
 
+IBM_LOGO_SVG = (
+    '<svg class="ibm-logo" width="46" height="20" viewBox="0 6.5 24 11" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M0 16.144h4.667v.668H0zM0 14.862h4.667v.67H0zM1.33 13.583h2.003v.671H1.33zM1.33 12.305h2.003v.67H1.33zM1.33 11.025h2.003v.671H1.33zM1.33 9.744h2.003v.671H1.33zM0 8.466h4.667v.67H0zM0 7.187h4.667v.67H0zM5.332 15.532h7.177c.12-.206.212-.433.267-.67H5.333v.67zM11.95 12.305H6.667v.67h5.843a2.67 2.67 0 00-.558-.67zM6.666 11.025v.671h5.285c.223-.188.41-.414.559-.671H6.666zM12.509 8.466H5.332v.67h7.443a2.891 2.891 0 00-.266-.67zM10.303 7.187H5.332v.67h6.685a2.522 2.522 0 00-1.714-.67zM6.666 9.744h2v.671h-2zM10.667 10.415h2.092c.059-.214.09-.44.09-.671h-2.182v.671zM6.666 13.583h1.999v.671h-2zM10.667 13.583v.671h2.182c0-.23-.031-.457-.09-.671h-2.092zM5.332 16.807l4.97.007c.667 0 1.268-.257 1.717-.67H5.332v.663zM13.334 16.144h3.332v.668h-3.332zM13.334 14.862h3.332v.67h-3.332zM14.665 13.583h2v.671h-2zM14.665 12.305h2v.67h-2zM17.594 8.466h-4.26v.67h4.49zM17.152 7.187h-3.818v.669h4.048zM20.665 16.144H24v.668h-3.335zM20.665 14.862H24v.67h-3.335zM20.665 13.583h2v.671h-2zM20.665 12.305h2v.67h-2zM20.665 11.696h2v-.671h-3.811l-.188.542-.188-.542H14.665v.671h2v-.616l.213.616h3.575l.212-.616zM22.666 9.744h-3.37l-.23.671h3.6zM20.183 7.187l-.231.669H24v-.669zM18.666 16.807l.23-.663h-.461zM18.224 15.532h.884l.238-.67h-1.357zM17.775 14.254h1.782l.235-.671h-2.253zM17.327 12.975h2.679l.229-.67h-3.138zM14.665 10.415h3.602l-.231-.671h-3.371zM19.51 9.136H24v-.67h-4.262z"/>'
+    '</svg>'
+)
 
-# "CVE-2025-1:6.8" 형태가 기본이지만 "CVE-2015-8241:" + "5.9" 로 쪼개진 값도 있어 점수만 뽑습니다.
 _SCORE = re.compile(r"^(?:.*:)?(\d+(?:\.\d+)?)$")
 
 
@@ -297,7 +543,6 @@ def _eos_tag(eosps, today):
 
 
 DESC = " data-d='desc'"
-# 값 컬럼 -> URL 컬럼. 값이 있으면 항상 URL도 있음(데이터 확인 완료).
 URL_OF = {"input": "inputurl", "update": "updateurl", "upgrade": "upgradeurl"}
 
 
@@ -306,7 +551,6 @@ def _ok(url):
 
 
 def _a(url, text):
-    """유효한 URL이면 링크, 아니면 텍스트만 반환합니다."""
     if text and _ok(url):
         return f"<a href=\"{escape(url)}\" target=\"_blank\" rel=\"noopener\">{escape(text)}</a>"
     return escape(text or "")
@@ -316,7 +560,6 @@ MTM_SHOW = 3
 
 
 def _hist_key_cell(h):
-    """변경 이력의 항목 열. 묶음 이벤트(items 보유)는 '외 N건'을 클릭하면 전체 항목이 펼쳐집니다."""
     items = h.get("items") or []
     if len(items) <= 1:
         return f"<td>{escape(h['key'])}</td>"
@@ -327,8 +570,17 @@ def _hist_key_cell(h):
             f"<a href='#' class='mless'>접기</a></span></td>")
 
 
+def _hist_detail_cell(detail_str):
+    """'summary | fixedIn=... | reboot=... | CVSS max=...' 형태를 텍스트 + 칩으로 분리 렌더링."""
+    if " | " not in detail_str:
+        return f"<td>{escape(detail_str)}</td>"
+    parts = detail_str.split(" | ")
+    first = escape(parts[0])
+    chips = "".join(f"<span class='chip'>{escape(p)}</span>" for p in parts[1:] if p.strip())
+    return f"<td class='wc'>{first}{chips}</td>"
+
+
 def _list_cell(items, suffix="개"):
-    """목록 값. 앞 MTM_SHOW개만 보이고 '외 N'을 클릭하면 전체가 펼쳐집니다(접기로 복귀)."""
     items = [str(x).strip() for x in items if str(x).strip()]
     if not items:
         return "<td></td>"
@@ -344,11 +596,27 @@ def _list_cell(items, suffix="개"):
 
 
 def _mtm_cell(value):
-    """쉼표로 구분된 장비 모델 문자열(FW mtm)."""
     return _list_cell((value or "").split(","))
 
 
-def _table(rows, cols, today):
+def _fw_chip(input_code):
+    c = str(input_code or "").upper()
+    if any(c.startswith(p) for p in ("ML10", "MM10", "MH10", "OB11", "OF11", "OK11")):
+        return "power10"
+    if any(c.startswith(p) for p in ("VL9", "VM9", "VH9", "OP9")):
+        return "power9"
+    if any(c.startswith(p) for p in ("SV8", "SC8", "OP8")):
+        return "power8"
+    if any(c.startswith(p) for p in ("AL7", "AM7", "AH7", "AF7", "AA7", "AS7")):
+        return "power7"
+    if any(c.startswith(p) for p in ("EL3", "EM3", "EH3", "ES3", "EA3")):
+        return "power6"
+    if any(c.startswith(p) for p in ("SF2", "MB2")):
+        return "power5"
+    return ""
+
+
+def _table(product, rows, cols, today):
     head = "".join(f"<th{DESC if c == 'ga' else ''}>{escape(c)}</th>" for c in cols) + "<th>Service 상태</th>"
     body = []
     for r in rows:
@@ -356,11 +624,11 @@ def _table(rows, cols, today):
             _mtm_cell(r.get(c)) if c == "mtm" else
             f"<td>{_a(r.get(URL_OF[c]), str(r.get(c, ''))) if c in URL_OF else escape(str(r.get(c, '')))}</td>"
             for c in cols)
-        body.append(f"<tr>{tds}<td data-v=\"{escape(r.get('eosps', ''))}\">{_eos_tag(r.get('eosps'), today)}</td></tr>")
+        chip_attr = f" data-chip=\"{_fw_chip(r.get('input'))}\"" if product == "fw" else ""
+        body.append(f"<tr{chip_attr}>{tds}<td data-v=\"{escape(r.get('eosps', ''))}\">{_eos_tag(r.get('eosps'), today)}</td></tr>")
     return f"<div class='wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
 
 
-# 컬럼 폭(px). 긴 텍스트(요약/fixedIn/대상 버전)는 줄바꿈해서 폭을 고정하고, 짧은 값은 한 줄로 둡니다.
 APAR_W = {"발행일": 92, "제품": 58, "구분": 58, "APAR / CVE": 140, "요약": 300, "CVSS": 108,
           "fixedIn": 120, "재부팅": 66, "대상 버전": 210, "권고문": 66, "다운로드": 118}
 
@@ -380,7 +648,7 @@ def _apar_table(rows):
         if _ok(du):
             download = _a(du, "다운로드 URL")
         elif du not in (None, "", "null"):
-            download = escape(str(du))  # 'See advisory', 'Out of Support' 등 안내 문구
+            download = escape(str(du))
         else:
             download = ""
         cvss_cell = (f"<td data-v=\"{score:04.1f}\"><span class=\"tag t-{sev}\">{score:.1f} {sev.capitalize()}</span></td>"
@@ -402,7 +670,6 @@ def _apar_table(rows):
 
 
 def _level_data(rows):
-    """AIX 레벨(TL-SP)이 지정된 APAR 만 추려 브라우저 조회용 최소 필드로 변환합니다."""
     lvl = re.compile(r"^\d{4}-\d{2}(-\d{2})?(-\d{4})?$")
     out = []
     for r in rows:
@@ -410,7 +677,7 @@ def _level_data(rows):
             continue
         vers = [v for v in r.get("versions") or [] if lvl.match(v)]
         if not vers:
-            continue  # OpenSSH 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외
+            continue
         score = cvss_max(r)
         out.append({"v": vers, "i": r.get("issued", ""), "t": r.get("type", ""), "n": r.get("aparNo", ""),
                     "a": r.get("apAbstract", ""), "k": " ".join(r.get("aparNoSet") or []),
@@ -421,7 +688,7 @@ def _level_data(rows):
 
 
 def _load(path, default):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else default
 
 
 def _sorted_rows(product, rows):
@@ -432,64 +699,139 @@ def _sorted_rows(product, rows):
 
 def render(base_dir, cfg, state, history):
     today = date.today()
-    products = cfg["products"]
-    snap_dir = base_dir / cfg["snapshot_dir"]
+    products = cfg.get("products", ["apar", "aix", "fw"])
+    snap_dir = base_dir / cfg.get("snapshot_dir", "snapshots")
     data = {p: _sorted_rows(p, _load(snap_dir / f"{p}.json", {}).values()) for p in products}
 
-    # 요약 카드
+    # 요약 카드 구성
     cards = []
-    for p in products:
-        st = state.get(p, {})
-        failed = bool(st.get("error"))
-        cls = "bad" if failed else "ok"
-        sub = f"마지막 조회 {escape(st.get('last_check', '-'))}" + (" (실패)" if failed else "")
-        big = len(data[p])
-        if p != "apar":
-            # 지원 일정 데이터는 EoS 가 이미 지난 항목이 대부분이라, 큰 숫자는 Service 중(EoS 미정 포함)으로 보여줍니다.
-            ended = sum(1 for r in data[p] if (d := _parse(r.get("eosps"))) and d < today)
-            big = len(data[p]) - ended
-            sub = f"전체 {len(data[p])} · EoS {ended}<br>{sub}"
-        cards.append(f"<div class='card {cls}'><div class='l'>{escape(NAMES.get(p, p.upper()))}</div>"
-                     f"<div class='v'>{big}</div><div class='s'>{sub}</div></div>")
+
+    # 1. APAR (보안/HIPER)
+    st_apar = state.get("apar", {})
+    apar_rows = data.get("apar", [])
+    apar_cnt = len(apar_rows)
+    apar_last = st_apar.get("last_check", "-")
+
+    sec_cnt = sum(1 for r in apar_rows if r.get("type") == "sec")
+    hiper_cnt = sum(1 for r in apar_rows if r.get("type") == "hiper")
+    total_typed = sec_cnt + hiper_cnt or 1
+    sec_pct = round(sec_cnt / total_typed * 100, 1)
+    hiper_pct = round(100.0 - sec_pct, 1)
+
+    # 최근 30일 내 Critical (9.0+) 또는 신규 HIPER 여부 확인
+    since = (today - timedelta(days=30)).strftime("%Y%m%d")
+    recent_apar = [r for r in apar_rows if r.get("issued", "") >= since]
+    has_crit = any((s := cvss_max(r)) and s >= 9.0 for r in recent_apar)
+    has_hiper = any(r.get("type") == "hiper" for r in recent_apar)
+    tip_msg = "최근 30일 내 Critical 또는 신규 HIPER 감지"
+    alert_badge = (f"<span class='badge-alert' data-tip='{tip_msg}' title='{tip_msg}'>!</span>"
+                   if (has_crit or has_hiper) else "")
+
+    bar_title = f"보안(sec) {sec_cnt:,}건 ({sec_pct}%) | HIPER {hiper_cnt:,}건 ({hiper_pct}%)"
+    indicator_bar = (f"<div class='card-indicator-line' "
+                     f"style='background:linear-gradient(90deg,#0f62fe 0%,#0f62fe {sec_pct}%,#da1e28 {sec_pct}%,#da1e28 100%);' "
+                     f"data-tip='{bar_title}' title='{bar_title}'></div>")
+
+    cards.append(
+        f"<div class='card ok'>"
+        f"<div class='card-head'><span class='l'>APAR(보안/HIPER)</span>{alert_badge}</div>"
+        f"<div class='v'>{apar_cnt:,}</div>"
+        f"<div class='s'>보안 {sec_cnt:,} / HIPER {hiper_cnt:,}</div>"
+        f"<div class='s-bot'>마지막 조회: {escape(apar_last)}</div>"
+        f"{indicator_bar}"
+        f"</div>"
+    )
+
+    # 2. AIX 버전별 정보
+    st_aix = state.get("aix", {})
+    aix_rows = data.get("aix", [])
+    aix_ended = sum(1 for r in aix_rows if (d := _parse(r.get("eosps"))) and d < today)
+    aix_active = len(aix_rows) - aix_ended
+    aix_last = st_aix.get("last_check", "-")
+    cards.append(
+        f"<div class='card ok'>"
+        f"<div class='card-head'><span class='l'>AIX 버전 정보</span></div>"
+        f"<div class='v'>{aix_active:,}</div>"
+        f"<div class='s'>선택 {len(aix_rows):,} / 미스 {aix_ended:,}</div>"
+        f"<div class='s-bot'>마지막 조회: {escape(aix_last)}</div>"
+        f"</div>"
+    )
+
+    # 3. FW 버전별 정보
+    st_fw = state.get("fw", {})
+    fw_rows = data.get("fw", [])
+    fw_ended = sum(1 for r in fw_rows if (d := _parse(r.get("eosps"))) and d < today)
+    fw_active = len(fw_rows) - fw_ended
+    fw_last = st_fw.get("last_check", "-")
+    cards.append(
+        f"<div class='card ok'>"
+        f"<div class='card-head'><span class='l'>FW 버전 정보</span></div>"
+        f"<div class='v'>{fw_active:,}</div>"
+        f"<div class='s'>선택 {len(fw_rows):,} / 미스 {fw_ended:,}</div>"
+        f"<div class='s-bot'>마지막 조회: {escape(fw_last)}</div>"
+        f"</div>"
+    )
+
+    # 4. 최근 30일 발행 APAR
     if "apar" in data:
         since = (today - timedelta(days=30)).strftime("%Y%m%d")
         recent_apar = [r for r in data["apar"] if r.get("issued", "") >= since]
-        # 같은 APAR 가 AIX/VIOS, TL/SP 계열별로 여러 레코드로 올라오므로 (번호, 요약) 기준 고유 건수로 셉니다.
-        # 점수는 묶음 안의 가장 높은 CVSS 로 판정합니다.
         uniq = {}
         for r in recent_apar:
             k = (r.get("aparNo", ""), r.get("apAbstract", ""))
             uniq[k] = max(uniq.get(k) or 0, cvss_max(r) or 0)
         crit = sum(1 for s in uniq.values() if s >= 9)
         high = sum(1 for s in uniq.values() if 7 <= s < 9)
-        cards.append(f"<div class='card {'warn' if crit else ''}'><div class='l'>최근 30일 발행 APAR</div>"
-                     f"<div class='v'>{len(uniq)}</div>"
-                     f"<div class='s'>Critical {crit} / High {high} · 레코드 {len(recent_apar)}건</div></div>")
+        cards.append(
+            f"<div class='card'>"
+            f"<div class='card-head'><span class='l'>최근 30일 발행 APAR</span></div>"
+            f"<div class='v'>{len(uniq):,}</div>"
+            f"<div class='s'>Critical {crit} | High {high}</div>"
+            f"<div><span class='pill-cnt'>리포트 {len(recent_apar)}건</span></div>"
+            f"</div>"
+        )
+
+    # 5. 최근 7일 변경
+    recent = [h for h in history if (today - datetime.fromisoformat(h["time"]).date()).days < 7]
+    cards.append(
+        f"<div class='card'>"
+        f"<div class='card-head'><span class='l'>최근 7일 변경</span></div>"
+        f"<div class='v'>{len(recent):,}</div>"
+        f"<div class='s'>선제 디텍 {len(history):,}건</div>"
+        f"</div>"
+    )
+
+    # 6. EoS 임박 (180일 이내)
     soon = sum(1 for rows in data.values() for r in rows
                if (d := _parse(r.get("eosps"))) and 0 <= (d - today).days <= EOS_SOON_DAYS)
     ended = sum(1 for rows in data.values() for r in rows
                 if (d := _parse(r.get("eosps"))) and d < today)
-    recent = [h for h in history if (today - datetime.fromisoformat(h["time"]).date()).days < 7]
-    cards.append(f"<div class='card {'warn' if recent else ''}'><div class='l'>최근 7일 변경</div>"
-                 f"<div class='v'>{len(recent)}</div><div class='s'>전체 이력 {len(history)}건</div></div>")
-    cards.append(f"<div class='card {'warn' if soon else ''}'><div class='l'>EoS 임박 ({EOS_SOON_DAYS}일 이내)</div>"
-                 f"<div class='v'>{soon}</div><div class='s'>이미 EoS {ended}건</div></div>")
+    eos_cls = "eos-zero" if soon == 0 else "warn"
+    cards.append(
+        f"<div class='card {eos_cls}'>"
+        f"<div class='card-head'><span class='l'>EoS 임박 ({EOS_SOON_DAYS}일 이내)</span></div>"
+        f"<div class='v'>{soon:,}</div>"
+        f"<div class='s'>이미 EoS {ended:,}건</div>"
+        f"</div>"
+    )
 
     # 변경 이력
     if history:
         rows = []
+        tag_icons = {"added": "⊕", "removed": "⊘", "changed": "🕒"}
         label = {"added": "추가", "removed": "삭제", "changed": "변경"}
         for h in reversed(history[-100:]):
+            t = h["type"]
+            tag_html = f"<span class='tag t-{t}'><span class='tag-ic'>{tag_icons.get(t, '')}</span> {label.get(t, t)}</span>"
             rows.append(f"<tr><td>{escape(h['time'][:16].replace('T', ' '))}</td><td>{escape(h['product'])}</td>"
-                        f"<td><span class='tag t-{h['type']}'>{label[h['type']]}</span></td>"
-                        f"{_hist_key_cell(h)}<td>{escape(h['detail'])}</td></tr>")
-        hist_html = (f"<div class='wrap'><table><thead><tr><th{DESC}>시각</th><th>제품</th><th>구분</th><th>항목</th>"
+                        f"<td>{tag_html}</td>"
+                        f"{_hist_key_cell(h)}{_hist_detail_cell(h['detail'])}</tr>")
+        hist_html = (f"<div class='wrap'><table id='hist-table'><thead><tr><th{DESC}>시각 &darr;&uarr;</th><th>제품</th><th>구분</th><th>항목</th>"
                      f"<th>상세</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
     else:
         hist_html = "<div class='empty'>아직 감지된 변경이 없습니다. (최초 실행 이후 변경이 생기면 여기에 기록됩니다)</div>"
 
-    # 오류 표시
-    errs = "".join(f"<div class='err' style='padding:8px 16px'>{escape(p)}: {escape(s['error'])}</div>"
+    errs = "".join(f"<div class='err' style='padding:8px 18px'>{escape(p)}: {escape(s['error'])}</div>"
                    for p, s in state.items() if s.get("error"))
 
     cols = {"aix": ["input", "ga", "eosps", "nextpack", "update", "upgrade"],
@@ -501,7 +843,7 @@ def render(base_dir, cfg, state, history):
     def pane_body(p):
         if p == "apar":
             return _apar_table(data[p])
-        return _table(data[p], cols.get(p, ["input", "ga", "eosps"]), today)
+        return _table(p, data[p], cols.get(p, ["input", "ga", "eosps"]), today)
 
     panes = "".join(f"<div class='pane' id='pane-{p}'{'' if i == 0 else hidden}>{pane_body(p)}</div>"
                     for i, p in enumerate(products))
@@ -519,17 +861,33 @@ def render(base_dir, cfg, state, history):
             "<select id='f-type' onchange='filt()'><option value=''>구분: 전체</option>"
             "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select></span>")
 
+    fw_filters = ""
+    if "fw" in products:
+        vis_fw = "contents" if products[0] == "fw" else "none"
+        fw_filters = (
+            f"<span id='fw-filters' style='display:{vis_fw}'>"
+            "<select id='f-chip' onchange='filt()'><option value=''>프로세서/칩셋: 전체</option>"
+            "<option value='power10'>POWER10 (E1080, E1050, S1024, S1022, S1014 등)</option>"
+            "<option value='power9'>POWER9 (E980, E950, S924, S922, S914 등)</option>"
+            "<option value='power8'>POWER8 (E880, E870, E850, S824, S822 등)</option>"
+            "<option value='power7'>POWER7 / 7+ (795, 780, 770, 750, 740, 720 등)</option>"
+            "<option value='power6'>POWER6 / 6+ (MMA, 570, 550, 520 등)</option>"
+            "<option value='power5'>POWER5 이하 레거시</option></select></span>")
+
     level_section = level_script = ""
     if "apar" in data:
         level_json = json.dumps(_level_data(data["apar"]), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         level_script = f"<script>{LEVEL_JS.replace('__DATA__', level_json)}</script>"
         level_section = (
-            "<section><h2>AIX 버전별 설치 필요 efix (AIX TL-SP)</h2>"
-            "<div class='bar'>"
-            "<input id='lv-in' list='lv-list' autocomplete='off' placeholder='AIX 버전 입력 또는 선택 (예: 7300-02-01)'>"
-            "<datalist id='lv-list'></datalist>"
+            "<section><div class='sec-head'>"
+            "<div style='display:flex;align-items:center;gap:10px;'><h2>AIX 버전별 설치 필요 efix (AIX TL-SP)</h2><span class='pill-badge'>Level Matrix</span></div>"
+            "<span style='font-size:12px;color:#64748b'>버전 및 TL / SP를 선택하면 해당 레벨에 설치 필요한 efix 및 APAR를 조회합니다.</span>"
+            "</div>"
+            "<div id='lv-matrix' class='step-matrix'></div>"
+            "<div class='lv-result-bar'>"
+            "<div id='lv-path-badge' class='lv-breadcrumb'></div>"
             "<span id='lv-ctl' style='display:none'>"
-            "<input id='lv-q' placeholder='검색 (APAR, CVE, 요약, efix 파일명 - 공백으로 여러 단어)'>"
+            "<div class='search-box'><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg><input id='lv-q' placeholder='결과 내 검색 (APAR, CVE, 요약)'></div>"
             "<select id='lv-sev'><option value=''>심각도: 전체</option>"
             "<option value='critical'>Critical (9.0+)</option><option value='critical,high'>High 이상 (7.0+)</option>"
             "<option value='critical,high,medium'>Medium 이상 (4.0+)</option></select>"
@@ -537,27 +895,94 @@ def render(base_dir, cfg, state, history):
             "<option value='sec'>보안(sec)</option><option value='hiper'>HIPER</option></select>"
             "<select id='lv-reb'><option value=''>재부팅: 전체</option>"
             "<option value='yes'>필요(yes)</option><option value='no'>불필요(no)</option><option value='LU'>LU</option></select>"
-            "</span><span class='cnt' id='lv-sum'></span></div>"
-            "<div class='empty' style='font-size:12px'>선택한 버전이 영향 대상(versions)에 포함된 APAR의 efix를 모아 보여줍니다. "
-            "열 제목을 클릭하면 정렬됩니다. fixedIn 이상으로 업그레이드하면 해당 efix는 필요 없습니다. "
-            "TL 단위(예: 7200-05)로만 표기된 APAR는 fixedIn이 조회 버전 이하일 때 제외됩니다. "
-            "OpenSSH·BIND 같은 번들 소프트웨어 건은 OS 레벨로 판단할 수 없어 제외됩니다(APAR 탭의 filesets 확인).</div>"
+            "</span>"
+            "<span class='cnt' id='lv-sum'></span>"
+            "</div>"
             "<div id='lv-out'></div></section>")
 
+    dashboard_file = cfg.get("dashboard_file", "dashboard.html")
     html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <title>IBM FLRT Monitor</title>
 <link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <style>{CSS}</style></head><body>
-<header><h1>IBM FLRT Monitor (AIX APAR / AIX·FW 버전 정보)</h1>
-<div class="sub">갱신: {datetime.now():%Y-%m-%d %H:%M} · 데이터 출처: esupport.ibm.com/customercare/flrt</div></header>
+<header class="top-nav">
+  {IBM_LOGO_SVG}
+  <span class="nav-sep">|</span>
+  <span class="nav-brand">IBM FLRT Monitor</span>
+  <span class="nav-sub">AIX APAR 보안 패치 및 OS·FW 신규 버전 모니터링</span>
+</header>
 <main>
+<div class="page-header">
+  <div class="title-row">
+    <h1 class="page-title">IBM FLRT Monitor (AIX APAR 보안 패치 / OS·FW 신규 버전)</h1>
+    <span class="pill-badge">APAR &amp; Release Tracker</span>
+  </div>
+  <div class="meta-row">
+    <div class="meta-left">
+      <span>갱신: {datetime.now():%Y-%m-%d %H:%M}</span>
+      <span class="meta-sep">|</span>
+      <span>데이터 출처: <a href="https://esupport.ibm.com/customercare/flrt/mtm" target="_blank" rel="noopener" style="color:#64748b;text-decoration:underline">esupport.ibm.com/customercare/flrt/mtm</a></span>
+    </div>
+    <div class="meta-right">
+      <button class="btn-icon-text" onclick="location.reload()" title="새로고침">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        새로고침
+      </button>
+      <button class="btn-icon" onclick="exportCSV()" title="CSV 내보내기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </button>
+      <button class="btn-icon" title="보기 설정">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
+      <button class="btn-icon" title="필터">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="cards">{''.join(cards)}</div>
-<section><h2>변경 이력 (최근 100건)</h2>{errs}{hist_html}</section>
-<section><h2>현재 데이터</h2>
-<div class="tabs">{tabs}</div>
-<div class="bar"><input id="q" placeholder="검색 (버전, MTM, APAR, CVE 등)" oninput="filt()">{apar_filters}
-<span class="cnt" id="cnt"></span></div>
-{panes}</section>
+
+<section>
+  <div class="sec-head">
+    <h2>변경 이력 (최근 100건)</h2>
+    <div class="search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="hist-q" placeholder="검색" oninput="filtHist()">
+    </div>
+  </div>
+  {errs}{hist_html}
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>현재 데이터</h2>
+  </div>
+  <div class="tabs">{tabs}</div>
+  <div class="bar">
+    <div class="search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" placeholder="검색 (버전, MTM, APAR, CVE 등)" oninput="filt()">
+    </div>
+    {apar_filters}
+    {fw_filters}
+    <span class="cnt" id="cnt"></span>
+  </div>
+  {panes}
+</section>
+
 {level_section}
 </main><script>{JS}</script>{level_script}</body></html>"""
-    (base_dir / cfg["dashboard_file"]).write_text(html, encoding="utf-8")
+    (base_dir / dashboard_file).write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    base = Path(__file__).resolve().parent
+    _cfg = json.loads((base / "config.example.json").read_text(encoding="utf-8-sig")) if (base / "config.example.json").exists() else {
+        "products": ["apar", "aix", "fw"], "snapshot_dir": "snapshots", "dashboard_file": "dashboard.html"
+    }
+    _state = json.loads((base / "state.json").read_text(encoding="utf-8-sig")) if (base / "state.json").exists() else {}
+    _hist = json.loads((base / "history.json").read_text(encoding="utf-8-sig")) if (base / "history.json").exists() else []
+    render(base, _cfg, _state, _hist)
+    print("dashboard.html generated successfully.")
