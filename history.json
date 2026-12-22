@@ -987,5 +987,12 @@
   "type": "changed",
   "key": "CVE-2026-129891 [aix/sec] 20261214",
   "detail": "filesets: ['perl.rte:5.28.0.0-5.28.1.15', 'perl.rte:5.34.0.0-5.34.1.15', 'perl.rte:5.38... -> ['perl.rte:5.28.0.0-5.28.1.15', 'perl.rte:5.34.0.0-5.34.1.15', 'perl.rte:5.38..., updated: 'null' -> '20261218'"
+ },
+ {
+  "time": "2026-12-23T02:33:39",
+  "product": "apar",
+  "type": "added",
+  "key": "CVE-2026-129837 [aix/sec] 20261222",
+  "detail": "Out-of-Bounds memory read buffer overflow vulnerability in rsyslog impacts AIX. | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
  }
 ]

@@ -13146,6 +13146,38 @@
   ],
   "reboot": "no"
  },
+ "aix|sec|CVE-2026-129837|20261222|rsyslog|Out-of-Bounds memory read buffer overflow vulnerability in rsyslog impacts AIX.": {
+  "type": "sec",
+  "product": "aix",
+  "versions": [
+   "rsyslog"
+  ],
+  "apAbstract": "Out-of-Bounds memory read buffer overflow vulnerability in rsyslog impacts AIX.",
+  "aparNo": "CVE-2026-129837",
+  "aparNoSet": [
+   "CVE-2026-129837"
+  ],
+  "fixedIn": "See Bulletin",
+  "ifixes": [
+   "See",
+   "Bulletin"
+  ],
+  "bulletinUrl": "http://aix.software.ibm.com/aix/efixes/security/rsyslog_advisory3.asc",
+  "filesets": [
+   "rsyslog.base:8.22.1271.0-8.22.1271.2",
+   "rsyslog.base:8.22.1273.0-8.22.1273.2",
+   "rsyslog.base:8.24.1271.0-8.24.1271.0",
+   "rsyslog.base:8.24.1273.0-8.24.1273.0"
+  ],
+  "issued": "20261222",
+  "updated": "null",
+  "siblings": [],
+  "downloadUrl": "https://aix.software.ibm.com/aix/efixes/security/rsyslog_fix3.tar",
+  "cvss": [
+   "CVE-2026-129837:7.5"
+  ],
+  "reboot": "no"
+ },
  "aix|sec|CVE-2026-129891|20261214|Perl|Multiple Perl vulnerabilities impact AIX.": {
   "type": "sec",
   "product": "aix",
