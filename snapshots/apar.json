@@ -9308,6 +9308,8 @@
   "bulletinUrl": "https://aix.software.ibm.com/aix/efixes/security/openssl_advisory26.asc",
   "filesets": [
    "openssl.base:1.0.2.500-1.0.2.1300",
+   "openssl.base:1.0.2.500-1.0.2.1300",
+   "openssl.base:20.13.102.1000-20.13.102.1300",
    "openssl.base:20.13.102.1000-20.13.102.1300"
   ],
   "issued": "20180501",

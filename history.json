@@ -994,5 +994,12 @@
   "type": "added",
   "key": "CVE-2026-129837 [aix/sec] 20261222",
   "detail": "Out-of-Bounds memory read buffer overflow vulnerability in rsyslog impacts AIX. | fixedIn=See Bulletin | reboot=no | CVSS max=7.5"
+ },
+ {
+  "time": "2026-12-23T14:59:55",
+  "product": "apar",
+  "type": "changed",
+  "key": "CVE-2018-0739 [aix/sec] 20180501",
+  "detail": "filesets: ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:20.13.102.1000-20.13.102.... -> ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:1.0.2.500-1.0.2.1300', 'o..."
  }
 ]
