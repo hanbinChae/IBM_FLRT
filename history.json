@@ -1001,5 +1001,12 @@
   "type": "changed",
   "key": "CVE-2018-0739 [aix/sec] 20180501",
   "detail": "filesets: ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:20.13.102.1000-20.13.102.... -> ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:1.0.2.500-1.0.2.1300', 'o..."
+ },
+ {
+  "time": "2026-12-23T22:48:13",
+  "product": "apar",
+  "type": "changed",
+  "key": "CVE-2018-0739 [aix/sec] 20180501",
+  "detail": "filesets: ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:1.0.2.500-1.0.2.1300', 'o... -> ['openssl.base:1.0.2.500-1.0.2.1300', 'openssl.base:20.13.102.1000-20.13.102...."
  }
 ]
